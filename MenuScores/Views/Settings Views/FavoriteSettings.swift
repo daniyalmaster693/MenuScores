@@ -294,7 +294,7 @@ struct FavoritesSettingsView: View {
 
                 Section {
                     HStack {
-                        Label("Select League", systemImage: "sportscourt")
+                        Text("Select League")
                             .foregroundColor(.primary)
                         Spacer()
                         Picker("", selection: $selectedLeague) {
