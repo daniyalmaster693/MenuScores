@@ -71,7 +71,11 @@ public enum DynamicNotchStyle: Sendable {
     }
 
     var openingAnimation: Animation {
-        .bouncy(duration: 0.4)
+        if isNotch {
+            .bouncy(duration: 0.4)
+        } else {
+            .snappy(duration: 0.4)
+        }
     }
 
     var closingAnimation: Animation {

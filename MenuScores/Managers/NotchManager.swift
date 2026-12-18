@@ -68,7 +68,7 @@ class NotchViewModel: ObservableObject {
         if self.notch == nil {
             let newNotch = DynamicNotch(
                 hoverBehavior: .all,
-                style: .notch
+                style: .island
             ) {
                 Info(notchViewModel: self)
             } compactLeading: {
