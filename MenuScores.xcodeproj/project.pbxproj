@@ -7,10 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0D3DB0632DD8D2E200B70D39 /* LaunchAtLogin in Frameworks */ = {isa = PBXBuildFile; productRef = 0D3DB0622DD8D2E200B70D39 /* LaunchAtLogin */; };
-		0D47E9B32FFC142E006315E3 /* TourKit in Frameworks */ = {isa = PBXBuildFile; productRef = 0D47E9B22FFC142E006315E3 /* TourKit */; };
-		0D6885442E464D1F00D00CC2 /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = 0D6885432E464D1F00D00CC2 /* KeyboardShortcuts */; };
-		0D8AF8D2303C812200EF0829 /* DynamicNotchKit in Frameworks */ = {isa = PBXBuildFile; productRef = 0D8AF8D1303C812200EF0829 /* DynamicNotchKit */; };
+		0D0D74BC30D578460028617E /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = 0D0D74BB30D578460028617E /* KeyboardShortcuts */; };
+		0D0D74BF30D578550028617E /* LaunchAtLogin in Frameworks */ = {isa = PBXBuildFile; productRef = 0D0D74BE30D578550028617E /* LaunchAtLogin */; };
+		0D0D74C230D578670028617E /* DynamicNotchKit in Frameworks */ = {isa = PBXBuildFile; productRef = 0D0D74C130D578670028617E /* DynamicNotchKit */; };
+		0D0D74C530D5787E0028617E /* TourKit in Frameworks */ = {isa = PBXBuildFile; productRef = 0D0D74C430D5787E0028617E /* TourKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -72,10 +72,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0D8AF8D2303C812200EF0829 /* DynamicNotchKit in Frameworks */,
-				0D47E9B32FFC142E006315E3 /* TourKit in Frameworks */,
-				0D6885442E464D1F00D00CC2 /* KeyboardShortcuts in Frameworks */,
-				0D3DB0632DD8D2E200B70D39 /* LaunchAtLogin in Frameworks */,
+				0D0D74C230D578670028617E /* DynamicNotchKit in Frameworks */,
+				0D0D74C530D5787E0028617E /* TourKit in Frameworks */,
+				0D0D74BF30D578550028617E /* LaunchAtLogin in Frameworks */,
+				0D0D74BC30D578460028617E /* KeyboardShortcuts in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -136,10 +136,10 @@
 			);
 			name = MenuScores;
 			packageProductDependencies = (
-				0D3DB0622DD8D2E200B70D39 /* LaunchAtLogin */,
-				0D6885432E464D1F00D00CC2 /* KeyboardShortcuts */,
-				0D47E9B22FFC142E006315E3 /* TourKit */,
-				0D8AF8D1303C812200EF0829 /* DynamicNotchKit */,
+				0D0D74BB30D578460028617E /* KeyboardShortcuts */,
+				0D0D74BE30D578550028617E /* LaunchAtLogin */,
+				0D0D74C130D578670028617E /* DynamicNotchKit */,
+				0D0D74C430D5787E0028617E /* TourKit */,
 			);
 			productName = MenuScores;
 			productReference = 0D9553192DC6700100615774 /* MenuScores.app */;
@@ -224,10 +224,10 @@
 			mainGroup = 0D9553102DC6700100615774;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				0D3DB0612DD8D2E200B70D39 /* XCRemoteSwiftPackageReference "LaunchAtLogin-Modern" */,
-				0D6885422E464D1F00D00CC2 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
-				0D47E9B12FFC142E006315E3 /* XCRemoteSwiftPackageReference "TourKit" */,
-				0D8AF8D0303C812200EF0829 /* XCLocalSwiftPackageReference "DynamicNotchKit" */,
+				0D0D74BA30D578460028617E /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
+				0D0D74BD30D578550028617E /* XCRemoteSwiftPackageReference "LaunchAtLogin-Modern" */,
+				0D0D74C030D578670028617E /* XCLocalSwiftPackageReference "DynamicNotchKit" */,
+				0D0D74C330D5787E0028617E /* XCLocalSwiftPackageReference "../../Swift Packages/TourKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 0D95531A2DC6700100615774 /* Products */;
@@ -609,58 +609,53 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		0D8AF8D0303C812200EF0829 /* XCLocalSwiftPackageReference "DynamicNotchKit" */ = {
+		0D0D74C030D578670028617E /* XCLocalSwiftPackageReference "DynamicNotchKit" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = DynamicNotchKit;
+		};
+		0D0D74C330D5787E0028617E /* XCLocalSwiftPackageReference "../../Swift Packages/TourKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../../Swift Packages/TourKit";
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		0D3DB0612DD8D2E200B70D39 /* XCRemoteSwiftPackageReference "LaunchAtLogin-Modern" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/sindresorhus/LaunchAtLogin-Modern";
-			requirement = {
-				branch = main;
-				kind = branch;
-			};
-		};
-		0D47E9B12FFC142E006315E3 /* XCRemoteSwiftPackageReference "TourKit" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/rampatra/TourKit.git";
-			requirement = {
-				branch = main;
-				kind = branch;
-			};
-		};
-		0D6885422E464D1F00D00CC2 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */ = {
+		0D0D74BA30D578460028617E /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/sindresorhus/KeyboardShortcuts";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 2.3.0;
+				minimumVersion = 3.1.0;
+			};
+		};
+		0D0D74BD30D578550028617E /* XCRemoteSwiftPackageReference "LaunchAtLogin-Modern" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sindresorhus/LaunchAtLogin-Modern";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		0D3DB0622DD8D2E200B70D39 /* LaunchAtLogin */ = {
+		0D0D74BB30D578460028617E /* KeyboardShortcuts */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 0D3DB0612DD8D2E200B70D39 /* XCRemoteSwiftPackageReference "LaunchAtLogin-Modern" */;
-			productName = LaunchAtLogin;
-		};
-		0D47E9B22FFC142E006315E3 /* TourKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 0D47E9B12FFC142E006315E3 /* XCRemoteSwiftPackageReference "TourKit" */;
-			productName = TourKit;
-		};
-		0D6885432E464D1F00D00CC2 /* KeyboardShortcuts */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 0D6885422E464D1F00D00CC2 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */;
+			package = 0D0D74BA30D578460028617E /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */;
 			productName = KeyboardShortcuts;
 		};
-		0D8AF8D1303C812200EF0829 /* DynamicNotchKit */ = {
+		0D0D74BE30D578550028617E /* LaunchAtLogin */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0D0D74BD30D578550028617E /* XCRemoteSwiftPackageReference "LaunchAtLogin-Modern" */;
+			productName = LaunchAtLogin;
+		};
+		0D0D74C130D578670028617E /* DynamicNotchKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DynamicNotchKit;
+		};
+		0D0D74C430D5787E0028617E /* TourKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TourKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

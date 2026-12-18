@@ -1,13 +1,13 @@
 {
-  "originHash" : "d5668adb4979c56137b6df3991bb8d72ed6ef6d2098609fb3f1e8d9e492132b7",
+  "originHash" : "2f6e6f4fbb29f54e885933f102653133e4cbec61e6664ad7f45a7fc61724f19c",
   "pins" : [
     {
       "identity" : "keyboardshortcuts",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/sindresorhus/KeyboardShortcuts",
       "state" : {
-        "revision" : "1aef85578fdd4f9eaeeb8d53b7b4fc31bf08fe27",
-        "version" : "2.4.0"
+        "revision" : "772133d9dbe800fdac0473226822994c5c162c58",
+        "version" : "3.1.0"
       }
     },
     {
@@ -15,26 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/sindresorhus/LaunchAtLogin-Modern",
       "state" : {
-        "branch" : "main",
-        "revision" : "a04ec1c363be3627734f6dad757d82f5d4fa8fcc"
-      }
-    },
-    {
-      "identity" : "skylightwindow",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/Lakr233/SkyLightWindow",
-      "state" : {
-        "revision" : "b7bd99f62a0673a99bed4bfd31098ca1dcdd10eb",
-        "version" : "1.0.0"
-      }
-    },
-    {
-      "identity" : "tourkit",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/rampatra/TourKit.git",
-      "state" : {
-        "branch" : "main",
-        "revision" : "1a2aa23e38befe67f04f563bb9d324394cab442c"
+        "revision" : "a04ec1c363be3627734f6dad757d82f5d4fa8fcc",
+        "version" : "1.1.0"
       }
     }
   ],
