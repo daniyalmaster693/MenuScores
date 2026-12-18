@@ -39,8 +39,7 @@ public enum DynamicNotchStyle: Sendable {
     /// On screens without a cutout, a virtual island is shown inside the menu bar.
     ///
     /// Note that `cornerRadius` is only used when the island is in the expanded state.
-
-    case floating(
+    case island(
         cornerRadius: CGFloat
     )
 
@@ -51,11 +50,17 @@ public enum DynamicNotchStyle: Sendable {
     public static let notch: DynamicNotchStyle = .notch(topCornerRadius: 15, bottomCornerRadius: 20)
 
     /// A preset island style, made to look good in most cases.
-    public static let floating: DynamicNotchStyle = .floating(cornerRadius: 20)
+    public static let island: DynamicNotchStyle = .island(cornerRadius: 20)
 
     /// The floating style has been replaced by the island style.
+    @available(*, deprecated, renamed: "island")
+    public static var floating: DynamicNotchStyle { .island }
 
     /// The floating style has been replaced by the island style.
+    @available(*, deprecated, renamed: "island(cornerRadius:)")
+    public static func floating(cornerRadius: CGFloat) -> DynamicNotchStyle {
+        .island(cornerRadius: cornerRadius)
+    }
 
     var isNotch: Bool {
         if case .notch = self {
@@ -65,20 +70,8 @@ public enum DynamicNotchStyle: Sendable {
         }
     }
 
-    var isFloating: Bool {
-        if case .floating = self {
-            true
-        } else {
-            false
-        }
-    }
-
     var openingAnimation: Animation {
-        if isNotch {
-            .bouncy(duration: 0.4)
-        } else {
-            .snappy(duration: 0.4)
-        }
+        .bouncy(duration: 0.4)
     }
 
     var closingAnimation: Animation {
@@ -95,7 +88,7 @@ extension DynamicNotchStyle: Equatable {
         switch (lhs, rhs) {
         case let (.notch(lhsTop, lhsBottom), .notch(rhsTop, rhsBottom)):
             lhsTop == rhsTop && lhsBottom == rhsBottom
-        case let (.floating(lhsRadius), .floating(rhsRadius)):
+        case let (.island(lhsRadius), .island(rhsRadius)):
             lhsRadius == rhsRadius
         case (.auto, .auto):
             true
