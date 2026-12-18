@@ -13,7 +13,7 @@ struct CompactMenuBar: View {
             HStack {
                 AsyncImage(
                     url: URL(string:
-                        "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/tor.png"
+                        "https://a.espncdn.com/i/teamlogos/nhl/500-dark/scoreboard/tor.png"
                     )
                 ) { image in
                     image
@@ -26,7 +26,7 @@ struct CompactMenuBar: View {
                 }
                 .frame(width: 18, height: 18)
 
-                Text("0")
+                Text("1")
                     .font(.system(size: 14))
             }
 
@@ -34,12 +34,12 @@ struct CompactMenuBar: View {
                 .font(.system(size: 14))
 
             HStack {
-                Text("0")
+                Text("2")
                     .font(.system(size: 14))
 
                 AsyncImage(
                     url: URL(string:
-                        "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/phi.png"
+                        "https://a.espncdn.com/i/teamlogos/nhl/500-dark/scoreboard/nj.png"
                     )
                 ) { image in
                     image
@@ -52,7 +52,7 @@ struct CompactMenuBar: View {
                 .frame(width: 18, height: 18)
             }
         }
-        .padding(.horizontal, 7)
-        .frame(width: 105, height: 22)
+        .padding(.horizontal, 5)
+        .frame(width: 115, height: 22)
     }
 }
