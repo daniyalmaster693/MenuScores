@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct DetailedMenuBar: View {
-    @State private var headlineText: String = "Kirk leads Blue Jays against the Phillies following 4-hit performance"
+    @State private var headlineText: String = "Nico Hischier and Connor Brown score as Devils beat Maple Leafs 2-1"
 
     var body: some View {
         VStack {
@@ -16,7 +16,7 @@ struct DetailedMenuBar: View {
                 HStack(spacing: 4) {
                     AsyncImage(
                         url: URL(string:
-                            "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/tor.png"
+                            "https://a.espncdn.com/i/teamlogos/nhl/500-dark/scoreboard/tor.png"
                         )
                     ) { image in
                         image
@@ -29,7 +29,7 @@ struct DetailedMenuBar: View {
                     .frame(width: 32, height: 32)
 
                     VStack {
-                        Text("0")
+                        Text("1")
                             .font(.system(size: 22, weight: .medium))
 
                         Text("TOR")
@@ -37,13 +37,13 @@ struct DetailedMenuBar: View {
                     }
                 }
 
-                Text("6:40PM")
+                Text("Final")
                     .font(.system(size: 19, weight: .semibold))
                     .padding(.horizontal, 35)
 
                 HStack(spacing: 4) {
                     VStack {
-                        Text("0")
+                        Text("2")
                             .font(.system(size: 22, weight: .medium))
 
                         Text("PHI")
@@ -52,7 +52,7 @@ struct DetailedMenuBar: View {
 
                     AsyncImage(
                         url: URL(string:
-                            "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/phi.png"
+                            "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nj.png"
                         )
                     ) { image in
                         image
@@ -66,26 +66,16 @@ struct DetailedMenuBar: View {
                 }
             }
 
-            HStack(spacing: 10) {
-                Capsule()
-                    .fill(.white)
-                    .frame(width: 3, height: 16)
-
-                Text(headlineText)
-                    .font(.system(size: 14, weight: .medium))
-            }
-            .padding(.top, 10)
+//            HStack(spacing: 10) {
+//                Capsule()
+//                    .fill(.white)
+//                    .frame(width: 3, height: 16)
+//
+//                Text(headlineText)
+//                    .font(.system(size: 14, weight: .medium))
+//            }
+//            .padding(.top, 10)
             .frame(width: 300, height: 22, alignment: .center)
-
-            HStack(spacing: 6) {
-                Image(systemName: "location.fill")
-                    .font(.system(size: 12))
-                    .foregroundStyle(.gray)
-
-                Text("Philadelphia, Pennsylvania 84°")
-                    .font(.system(size: 14, weight: .medium))
-            }
-            .padding(.top, 3)
         }
     }
 }

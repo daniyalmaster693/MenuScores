@@ -39,7 +39,7 @@ struct CompactMenuBar: View {
 
                 AsyncImage(
                     url: URL(string:
-                        "https://a.espncdn.com/i/teamlogos/nhl/500-dark/scoreboard/nj.png"
+                        "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nj.png"
                     )
                 ) { image in
                     image
