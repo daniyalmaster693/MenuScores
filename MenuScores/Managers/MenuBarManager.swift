@@ -32,20 +32,21 @@ class MenuBarManager {
     func show() {
         guard statusItem == nil else { return }
 
-        let item = NSStatusBar.system.statusItem(
-            withLength: compactSize.width
-        )
-
+        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         guard let button = item.button else { return }
 
-        let hostingView = NSHostingView(
-            rootView: CompactMenuBar()
-        )
-
+        let hostingView = NSHostingView(rootView: CompactMenuBar())
         hostingView.translatesAutoresizingMaskIntoConstraints = false
+        hostingView.wantsLayer = true
+        hostingView.layer?.backgroundColor = NSColor.clear.cgColor
+        hostingView.setContentHuggingPriority(.required, for: .horizontal)
+        hostingView.setContentCompressionResistancePriority(.required, for: .horizontal)
 
         button.title = ""
         button.image = nil
+        button.wantsLayer = true
+        button.layer?.backgroundColor = NSColor.clear.cgColor
+
         button.addSubview(hostingView)
 
         NSLayoutConstraint.activate([

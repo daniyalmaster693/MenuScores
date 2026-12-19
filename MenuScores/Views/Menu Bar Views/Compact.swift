@@ -49,8 +49,5 @@ struct CompactMenuBar: View {
                 .frame(width: 18, height: 18)
             }
         }
-//        .background(.regularMaterial, in: Capsule())
-        .padding(.horizontal, 7)
-        .frame(width: 105, height: 22)
     }
 }
