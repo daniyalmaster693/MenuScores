@@ -26,13 +26,15 @@ struct CompactMenuBar: View {
                 }
                 .frame(width: 18, height: 18)
 
-                Text("0")
-                    .font(.system(size: 14))
+                Text("1")
+                    .contentTransition(.numericText(countsDown: false))
+                    .font(.system(size: 14, weight: .semibold))
             }
 
             HStack {
-                Text("0")
-                    .font(.system(size: 14))
+                Text("2")
+                    .contentTransition(.numericText(countsDown: false))
+                    .font(.system(size: 14, weight: .semibold))
 
                 AsyncImage(
                     url: URL(string:
@@ -49,5 +51,6 @@ struct CompactMenuBar: View {
                 .frame(width: 18, height: 18)
             }
         }
+        .padding(5)
     }
 }
