@@ -65,7 +65,6 @@ struct CompactMenuBar: View {
         .background {
             Capsule()
                 .fill(.ultraThickMaterial)
-                .environment(\.colorScheme, .dark)
                 .overlay {
                     Capsule()
                         .fill(Color.black.opacity(0.35))
