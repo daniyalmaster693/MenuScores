@@ -5,3 +5,57 @@
 //  Created by Daniyal Master on 2026-12-19.
 //
 
+import AppKit
+import SwiftUI
+
+@MainActor
+class MenuBarManager {
+    static let shared = MenuBarManager()
+
+    private init() {}
+
+    private let compactSize = NSSize(width: 120, height: 26)
+    private let panelSize = NSSize(width: 360, height: 280)
+
+    private let panelSpacing: CGFloat = 6
+
+    private var statusItem: NSStatusItem?
+    private var compactHostingView: NSHostingView<CompactMenuBar>?
+
+    private var panel: NSPanel?
+    private var detailedHostingView: NSHostingView<AnyView>?
+
+    private var isExpanded: Bool {
+        panel?.isVisible == true
+    }
+
+    func show() {
+        guard statusItem == nil else { return }
+
+        let item = NSStatusBar.system.statusItem(
+            withLength: compactSize.width
+        )
+
+        guard let button = item.button else { return }
+
+        let hostingView = NSHostingView(
+            rootView: CompactMenuBar()
+        )
+
+        hostingView.translatesAutoresizingMaskIntoConstraints = false
+
+        button.title = ""
+        button.image = nil
+        button.addSubview(hostingView)
+
+        NSLayoutConstraint.activate([
+            hostingView.leadingAnchor.constraint(equalTo: button.leadingAnchor),
+            hostingView.trailingAnchor.constraint(equalTo: button.trailingAnchor),
+            hostingView.topAnchor.constraint(equalTo: button.topAnchor),
+            hostingView.bottomAnchor.constraint(equalTo: button.bottomAnchor)
+        ])
+
+        statusItem = item
+        compactHostingView = hostingView
+    }
+}
