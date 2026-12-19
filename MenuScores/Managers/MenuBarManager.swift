@@ -15,19 +15,11 @@ class MenuBarManager {
     private init() {}
 
     private let compactSize = NSSize(width: 120, height: 26)
-    private let panelSize = NSSize(width: 360, height: 280)
 
     private let panelSpacing: CGFloat = 6
 
-    private var statusItem: NSStatusItem?
+    private var statusItem: NSStatusItem!
     private var compactHostingView: NSHostingView<CompactMenuBar>?
-
-    private var panel: NSPanel?
-    private var detailedHostingView: NSHostingView<AnyView>?
-
-    private var isExpanded: Bool {
-        panel?.isVisible == true
-    }
 
     func show() {
         guard statusItem == nil else { return }
@@ -65,6 +57,26 @@ class MenuBarManager {
     }
 
     @objc private func toggleExpandedView(_ sender: NSStatusBarButton) {
-        print("Clicked")
+        let menu = NSMenu()
+
+        let item = NSMenuItem()
+
+        let hosting = NSHostingView(
+            rootView: DetailedMenuBar()
+        )
+
+        hosting.frame = NSRect(
+            x: 0,
+            y: 0,
+            width: 300,
+            height: 120
+        )
+
+        item.view = hosting
+
+        menu.addItem(item)
+
+        statusItem.menu = menu
+        statusItem.button?.performClick(nil)
     }
 }

@@ -18,15 +18,20 @@ struct DetailedMenuBar: View {
                         url: URL(string:
                             "https://a.espncdn.com/i/teamlogos/nhl/500-dark/scoreboard/tor.png"
                         )
-                    ) { image in
-                        image
-                            .resizable()
-                            .interpolation(.high)
-                            .scaledToFit()
-                    } placeholder: {
-                        Color.clear
+                    ) { phase in
+                        if let image = phase.image {
+                            image
+                                .resizable()
+                                .interpolation(.high)
+                                .scaledToFit()
+                                .transition(.opacity)
+                                .frame(width: 32, height: 32)
+                        } else {
+                            Color.clear
+                                .transition(.opacity)
+                                .frame(width: 32, height: 32)
+                        }
                     }
-                    .frame(width: 32, height: 32)
 
                     VStack {
                         Text("1")
@@ -54,15 +59,20 @@ struct DetailedMenuBar: View {
                         url: URL(string:
                             "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nj.png"
                         )
-                    ) { image in
-                        image
-                            .resizable()
-                            .interpolation(.high)
-                            .scaledToFit()
-                    } placeholder: {
-                        Color.clear
+                    ) { phase in
+                        if let image = phase.image {
+                            image
+                                .resizable()
+                                .interpolation(.high)
+                                .scaledToFit()
+                                .transition(.opacity)
+                                .frame(width: 32, height: 32)
+                        } else {
+                            Color.clear
+                                .transition(.opacity)
+                                .frame(width: 32, height: 32)
+                        }
                     }
-                    .frame(width: 32, height: 32)
                 }
             }
 
@@ -71,11 +81,17 @@ struct DetailedMenuBar: View {
                     .fill(.white)
                     .frame(width: 3, height: 16)
 
-                Text(headlineText)
-                    .font(.system(size: 14, weight: .medium))
+                MarqueeText($headlineText,
+                            font: .system(size: 14, weight: .medium),
+                            nsFont: .body,
+                            textColor: .white,
+                            frameWidth: 247)
+                    .fontWeight(.medium)
             }
             .padding(.top, 10)
-            .frame(width: 300, height: 22, alignment: .center)
+            .padding(.horizontal, 20)
+            .frame(maxWidth: .infinity, alignment: .center)
         }
+        .frame(width: 300, height: 120)
     }
 }
