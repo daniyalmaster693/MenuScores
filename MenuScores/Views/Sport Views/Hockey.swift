@@ -54,11 +54,9 @@ struct HockeyMenu: View {
                 ForEach(Array(viewModel.games.enumerated()), id: \.1.id) { _, game in
                     Menu {
                         Button {
-//                            currentTitle = displayText(for: game, league: league)
-//                            currentGameID = game.id
-//                            currentGameState = game.status.type.state
-
-                            MenuBarManager.shared.show()
+                            currentTitle = displayText(for: game, league: league)
+                            currentGameID = game.id
+                            currentGameState = game.status.type.state
 
                             pinnedByMenubar = true
                             pinnedByNotch = false
