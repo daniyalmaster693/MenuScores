@@ -71,6 +71,5 @@ struct CompactMenuBar: View {
                         .fill(Color.black.opacity(0.35))
                 }
         }
-        .environment(\.isEnabled, true)
     }
 }
