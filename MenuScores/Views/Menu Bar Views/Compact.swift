@@ -15,16 +15,20 @@ struct CompactMenuBar: View {
                     url: URL(string:
                         "https://a.espncdn.com/i/teamlogos/nhl/500-dark/scoreboard/tor.png"
                     )
-                ) { image in
-                    image
-                        .resizable()
-                        .interpolation(.high)
-                        .scaledToFit()
-
-                } placeholder: {
-                    Color.clear
+                ) { phase in
+                    if let image = phase.image {
+                        image
+                            .resizable()
+                            .interpolation(.high)
+                            .scaledToFit()
+                            .transition(.opacity)
+                            .frame(width: 18, height: 18)
+                    } else {
+                        Color.clear
+                            .transition(.opacity)
+                            .frame(width: 18, height: 18)
+                    }
                 }
-                .frame(width: 18, height: 18)
 
                 Text("1")
                     .contentTransition(.numericText(countsDown: false))
@@ -40,15 +44,20 @@ struct CompactMenuBar: View {
                     url: URL(string:
                         "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nj.png"
                     )
-                ) { image in
-                    image
-                        .resizable()
-                        .interpolation(.high)
-                        .scaledToFit()
-                } placeholder: {
-                    Color.clear
+                ) { phase in
+                    if let image = phase.image {
+                        image
+                            .resizable()
+                            .interpolation(.high)
+                            .scaledToFit()
+                            .transition(.opacity)
+                            .frame(width: 18, height: 18)
+                    } else {
+                        Color.clear
+                            .transition(.opacity)
+                            .frame(width: 18, height: 18)
+                    }
                 }
-                .frame(width: 18, height: 18)
             }
         }
         .padding(5)
