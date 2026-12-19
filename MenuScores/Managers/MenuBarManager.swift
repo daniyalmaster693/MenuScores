@@ -47,6 +47,10 @@ class MenuBarManager {
         button.wantsLayer = true
         button.layer?.backgroundColor = NSColor.clear.cgColor
 
+        button.target = self
+        button.action = #selector(toggleExpandedView(_:))
+        button.sendAction(on: [.leftMouseUp])
+
         button.addSubview(hostingView)
 
         NSLayoutConstraint.activate([
@@ -58,5 +62,9 @@ class MenuBarManager {
 
         statusItem = item
         compactHostingView = hostingView
+    }
+
+    @objc private func toggleExpandedView(_ sender: NSStatusBarButton) {
+        print("Clicked")
     }
 }
