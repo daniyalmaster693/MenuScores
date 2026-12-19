@@ -29,7 +29,7 @@ struct IslandAnchor: Equatable {
     #endif
 
     var compactGapWidth: CGFloat {
-        isHardware ? size.width : 15
+        isHardware ? size.width : 20    
     }
 
     static func make(cutout: ScreenCutout, screenFrame: CGRect, menubarHeight: CGFloat) -> IslandAnchor {
