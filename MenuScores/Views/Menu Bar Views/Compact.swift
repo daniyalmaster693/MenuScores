@@ -60,10 +60,17 @@ struct CompactMenuBar: View {
                 }
             }
         }
-        .padding(4)
+        .padding(.vertical, 4)
+        .padding(.horizontal, 6)
         .background {
             Capsule()
                 .fill(.ultraThickMaterial)
+                .environment(\.colorScheme, .dark)
+                .overlay {
+                    Capsule()
+                        .fill(Color.black.opacity(0.35))
+                }
         }
+        .environment(\.isEnabled, true)
     }
 }
