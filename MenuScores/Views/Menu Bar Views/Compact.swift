@@ -22,23 +22,23 @@ struct CompactMenuBar: View {
                             .interpolation(.high)
                             .scaledToFit()
                             .transition(.opacity)
-                            .frame(width: 18, height: 18)
+                            .frame(width: 15, height: 15)
                     } else {
                         Color.clear
                             .transition(.opacity)
-                            .frame(width: 18, height: 18)
+                            .frame(width: 15, height: 15)
                     }
                 }
 
                 Text("1")
                     .contentTransition(.numericText(countsDown: false))
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(.system(size: 13, weight: .semibold))
             }
 
             HStack {
                 Text("2")
                     .contentTransition(.numericText(countsDown: false))
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(.system(size: 13, weight: .semibold))
 
                 AsyncImage(
                     url: URL(string:
@@ -51,15 +51,19 @@ struct CompactMenuBar: View {
                             .interpolation(.high)
                             .scaledToFit()
                             .transition(.opacity)
-                            .frame(width: 18, height: 18)
+                            .frame(width: 15, height: 15)
                     } else {
                         Color.clear
                             .transition(.opacity)
-                            .frame(width: 18, height: 18)
+                            .frame(width: 15, height: 15)
                     }
                 }
             }
         }
-        .padding(5)
+        .padding(4)
+        .background {
+            Capsule()
+                .fill(.ultraThickMaterial)
+        }
     }
 }
