@@ -1068,7 +1068,7 @@ struct Info: View {
                                                     } label: {
                                                         HStack {
                                                             Image(systemName: isPinned ? "pin.slash" : "pin")
-                                                            Text(isPinned ? "Unpin Driver" : "Pin Driver to Top")
+                                                            Text(isPinned ? "Unpin Driver" : "Pin Driver")
                                                         }
                                                     }
                                                 }
