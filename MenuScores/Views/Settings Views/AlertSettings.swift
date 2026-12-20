@@ -29,7 +29,7 @@ struct AlertSettingsView: View {
                         HStack {
                             Image(systemName: "macbook")
                                 .foregroundColor(.primary)
-                            Text("Auto Expand Notch for Score Changes")
+                            Text("Auto Expand \(DeviceManager.shared.displayName) for Score Changes")
                         }
                     }.disabled(!enableNotch)
 
@@ -37,7 +37,7 @@ struct AlertSettingsView: View {
                         HStack {
                             Image(systemName: "timer")
                                 .foregroundColor(.primary)
-                            Text("Notch Alert Duration: \(String(format: "%.1f", self.alertsTimer))s")
+                            Text("\(DeviceManager.shared.displayName) Alert Duration: \(String(format: "%.1f", self.alertsTimer))s")
                         }
 
                         Slider(value: self.$alertsTimer, in: 5 ... 15.0, step: 1)
