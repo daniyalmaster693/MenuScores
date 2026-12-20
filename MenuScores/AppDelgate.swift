@@ -15,6 +15,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private let tour = TourKitWindowController()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // Detect Device
+
+        DeviceManager.shared.detectDevice()
+
+        // Walkthrough
+
         let hasShownTour = UserDefaults.standard.bool(forKey: "hasShownTour")
 
         if !hasShownTour {
