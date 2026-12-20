@@ -562,10 +562,14 @@ struct Info: View {
                                                             }
                                                         }
                                                     } label: {
-                                                        HStack {
-                                                            Image(systemName: isPinned ? "pin.slash" : "pin")
+                                                        Label {
                                                             Text(isPinned ? "Unpin Player" : "Pin Player")
+                                                        } icon: {
+                                                            Image(systemName: isPinned ? "pin.slash" : "pin")
+                                                                .font(.system(size: 18))
+                                                                .frame(width: 20, height: 20)
                                                         }
+                                                        .labelStyle(.titleAndIcon)
                                                     }
                                                 }
                                             }
@@ -838,10 +842,14 @@ struct Info: View {
                                                             }
                                                         }
                                                     } label: {
-                                                        Label(
-                                                            isPinned ? "Unpin Driver" : "Pin Driver",
-                                                            systemImage: isPinned ? "pin.slash" : "pin"
-                                                        )
+                                                        Label {
+                                                            Text(isPinned ? "Unpin Driver" : "Pin Driver")
+                                                        } icon: {
+                                                            Image(systemName: isPinned ? "pin.slash" : "pin")
+                                                                .font(.system(size: 18))
+                                                                .frame(width: 20, height: 20)
+                                                        }
+                                                        .labelStyle(.titleAndIcon)
                                                     }
                                                 }
                                             }
@@ -1066,10 +1074,14 @@ struct Info: View {
                                                             }
                                                         }
                                                     } label: {
-                                                        HStack {
-                                                            Image(systemName: isPinned ? "pin.slash" : "pin")
+                                                        Label {
                                                             Text(isPinned ? "Unpin Driver" : "Pin Driver")
+                                                        } icon: {
+                                                            Image(systemName: isPinned ? "pin.slash" : "pin")
+                                                                .font(.system(size: 18))
+                                                                .frame(width: 20, height: 20)
                                                         }
+                                                        .labelStyle(.titleAndIcon)
                                                     }
                                                 }
                                             }

@@ -74,7 +74,7 @@ public enum DynamicNotchStyle: Sendable {
         if isNotch {
             .bouncy(duration: 0.4)
         } else {
-            .snappy(duration: 0.4)
+            .bouncy(duration: 0.4)
         }
     }
 
