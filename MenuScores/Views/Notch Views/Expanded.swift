@@ -564,7 +564,7 @@ struct Info: View {
                                                     } label: {
                                                         HStack {
                                                             Image(systemName: isPinned ? "pin.slash" : "pin")
-                                                            Text(isPinned ? "Unpin Player" : "Pin Player to Top")
+                                                            Text(isPinned ? "Unpin Player" : "Pin Player")
                                                         }
                                                     }
                                                 }
