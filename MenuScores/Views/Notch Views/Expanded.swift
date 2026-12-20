@@ -56,7 +56,10 @@ struct Info: View {
     @State private var totalLaps: String? = nil
     @State private var flagColor: String? = nil
 
+    // Leaderboard Pinning
+
     @State private var pinnedDriverIDs: Set<String> = []
+    @State private var pinnedPlayerIDs: Set<String> = []
 
     // Sport and League Info
 
@@ -493,10 +496,23 @@ struct Info: View {
                                     Divider()
 
                                     ScrollView(.vertical, showsIndicators: true) {
-                                        VStack(spacing: 4) {
-                                            let competitors = game.competitions[0].competitors ?? []
+                                        let competitors = game.competitions[0].competitors ?? []
 
-                                            ForEach(competitors.filter { $0.order != nil }.prefix(20), id: \.id) { competitor in
+                                        let sortedCompetitors = competitors
+                                            .filter { $0.order != nil }
+                                            .sorted { first, second in
+                                                let firstPinned = pinnedPlayerIDs.contains(first.id)
+                                                let secondPinned = pinnedPlayerIDs.contains(second.id)
+
+                                                if firstPinned != secondPinned {
+                                                    return firstPinned
+                                                }
+
+                                                return (first.order ?? Int.max) < (second.order ?? Int.max)
+                                            }
+
+                                        VStack(spacing: 4) {
+                                            ForEach(sortedCompetitors.prefix(20), id: \.id) { competitor in
                                                 HStack {
                                                     Text("\(competitor.order ?? 0)")
                                                         .contentTransition(.numericText(countsDown: false))
@@ -534,6 +550,24 @@ struct Info: View {
                                                 }
                                                 .font(.system(size: 13))
                                                 .padding(.horizontal, 10)
+                                                .contextMenu {
+                                                    let isPinned = pinnedPlayerIDs.contains(competitor.id)
+
+                                                    Button {
+                                                        withAnimation(.snappy(duration: 0.25)) {
+                                                            if isPinned {
+                                                                pinnedPlayerIDs.remove(competitor.id)
+                                                            } else {
+                                                                pinnedPlayerIDs.insert(competitor.id)
+                                                            }
+                                                        }
+                                                    } label: {
+                                                        HStack {
+                                                            Image(systemName: isPinned ? "pin.slash" : "pin")
+                                                            Text(isPinned ? "Unpin Player" : "Pin Player to Top")
+                                                        }
+                                                    }
+                                                }
                                             }
                                             .frame(maxWidth: .infinity, alignment: .leading)
                                         }
