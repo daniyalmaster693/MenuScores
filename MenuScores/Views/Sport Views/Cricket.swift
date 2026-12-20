@@ -96,7 +96,7 @@ struct CricketMenu: View {
                                         .resizable()
                                         .scaledToFit()
                                         .frame(width: 20, height: 20)
-                                    Text("Pin Game to Notch")
+                                    Text("Pin Game to \(DeviceManager.shared.displayName)")
                                 }
                             }
                         }

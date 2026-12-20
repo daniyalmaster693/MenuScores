@@ -90,7 +90,7 @@ struct BasketballMenu: View {
                                 }
                             } label: {
                                 Label {
-                                    Text("Pin Game to Notch")
+                                    Text("Pin Game to \(DeviceManager.shared.displayName)")
                                 } icon: {
                                     Image(systemName: "macbook")
                                         .font(.system(size: 18))

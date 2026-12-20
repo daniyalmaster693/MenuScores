@@ -110,7 +110,7 @@ struct F1Menu: View {
                                                         }
                                                     } label: {
                                                         Label {
-                                                            Text("Pin Race to Notch")
+                                                            Text("Pin Race to \(DeviceManager.shared.displayName)")
                                                         } icon: {
                                                             Image(systemName: "macbook")
                                                                 .font(.system(size: 18))

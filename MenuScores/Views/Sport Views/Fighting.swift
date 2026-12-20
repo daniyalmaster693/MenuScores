@@ -93,7 +93,7 @@ struct FightingMenu: View {
                                 }
                             } label: {
                                 Label {
-                                    Text("Pin Fight to Notch")
+                                    Text("Pin Fight to \(DeviceManager.shared.displayName)")
                                 } icon: {
                                     Image(systemName: "macbook")
                                         .font(.system(size: 18))
