@@ -910,6 +910,21 @@ struct Info: View {
             if sport == "Racing" {
                 let raceState = race.fullStatus.type.state
 
+                let competitors = race.competitors ?? []
+
+                let sortedCompetitors = competitors
+                    .filter { $0.order != nil }
+                    .sorted { first, second in
+                        let firstPinned = pinnedDriverIDs.contains(first.id)
+                        let secondPinned = pinnedDriverIDs.contains(second.id)
+
+                        if firstPinned != secondPinned {
+                            return firstPinned
+                        }
+
+                        return (first.order ?? Int.max) < (second.order ?? Int.max)
+                    }
+
                 VStack {
                     HStack(spacing: 4) {
                         VStack {
@@ -991,9 +1006,7 @@ struct Info: View {
 
                                     ScrollView(.vertical, showsIndicators: true) {
                                         VStack(spacing: 4) {
-                                            let competitors = race.competitors ?? []
-
-                                            ForEach(competitors.filter { $0.order != nil }, id: \.id) { competitor in
+                                            ForEach(sortedCompetitors, id: \.id) { competitor in
                                                 HStack {
                                                     Text("\(competitor.order ?? 0)")
                                                         .contentTransition(.numericText(countsDown: false))
@@ -1041,6 +1054,24 @@ struct Info: View {
                                                 }
                                                 .font(.system(size: 13))
                                                 .padding(.horizontal, 10)
+                                                .contextMenu {
+                                                    let isPinned = pinnedDriverIDs.contains(competitor.id)
+
+                                                    Button {
+                                                        withAnimation(.snappy(duration: 0.25)) {
+                                                            if isPinned {
+                                                                pinnedDriverIDs.remove(competitor.id)
+                                                            } else {
+                                                                pinnedDriverIDs.insert(competitor.id)
+                                                            }
+                                                        }
+                                                    } label: {
+                                                        HStack {
+                                                            Image(systemName: isPinned ? "pin.slash" : "pin")
+                                                            Text(isPinned ? "Unpin Driver" : "Pin Driver to Top")
+                                                        }
+                                                    }
+                                                }
                                             }
                                             .frame(maxWidth: .infinity, alignment: .leading)
                                         }
