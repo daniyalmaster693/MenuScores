@@ -37,17 +37,17 @@ struct BehaviorSettingsView: View {
     var body: some View {
         VStack(spacing: 4) {
             Form {
-                Section("Notch") {
+                Section("\(DeviceManager.shared.displayName)") {
                     Toggle(isOn: $enableNotch) {
                         HStack {
                             Image(systemName: "macbook")
                                 .foregroundColor(.primary)
-                            Text("Notch Integration")
+                            Text("\(DeviceManager.shared.displayName) Integration")
                         }
                     }
 
                     HStack {
-                        Label("Notch Display", systemImage: "display")
+                        Label("\(DeviceManager.shared.displayName) Display", systemImage: "display")
                             .foregroundColor(.primary)
                         Spacer()
                         Picker("", selection: $notchScreenIndex) {
@@ -72,7 +72,7 @@ struct BehaviorSettingsView: View {
                     }
 
                     HStack {
-                        Label("Expand Notch", systemImage: "keyboard")
+                        Label("Expand \(DeviceManager.shared.displayName)", systemImage: "keyboard")
                             .foregroundColor(.primary)
                         Spacer()
                         KeyboardShortcuts.Recorder(for: .notchActivation)
