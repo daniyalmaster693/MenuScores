@@ -422,6 +422,21 @@ struct Info: View {
             }
 
             if sport == "Golf" {
+                let competitors = game.competitions[0].competitors ?? []
+
+                let sortedCompetitors = competitors
+                    .filter { $0.order != nil }
+                    .sorted { first, second in
+                        let firstPinned = pinnedPlayerIDs.contains(first.id)
+                        let secondPinned = pinnedPlayerIDs.contains(second.id)
+
+                        if firstPinned != secondPinned {
+                            return firstPinned
+                        }
+
+                        return (first.order ?? Int.max) < (second.order ?? Int.max)
+                    }
+
                 VStack {
                     HStack(spacing: 4) {
                         VStack {
@@ -496,21 +511,6 @@ struct Info: View {
                                     Divider()
 
                                     ScrollView(.vertical, showsIndicators: true) {
-                                        let competitors = game.competitions[0].competitors ?? []
-
-                                        let sortedCompetitors = competitors
-                                            .filter { $0.order != nil }
-                                            .sorted { first, second in
-                                                let firstPinned = pinnedPlayerIDs.contains(first.id)
-                                                let secondPinned = pinnedPlayerIDs.contains(second.id)
-
-                                                if firstPinned != secondPinned {
-                                                    return firstPinned
-                                                }
-
-                                                return (first.order ?? Int.max) < (second.order ?? Int.max)
-                                            }
-
                                         VStack(spacing: 4) {
                                             ForEach(sortedCompetitors.prefix(20), id: \.id) { competitor in
                                                 HStack {
