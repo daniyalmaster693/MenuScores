@@ -19,29 +19,15 @@ func displayMenuBarText(for game: Event, league: String) -> String {
     let homeScore = competitors[0].score
 
     let state = game.status.type.state
-    let shortDetail = game.status.type.shortDetail ?? "-"
-    let displayClock = game.status.displayClock
-    let period = game.status.period
-    let prefix = periodPrefix(for: league)
-    let clockText = displayClock ?? "-"
-    let periodText = period.map { "\(prefix)\($0)" } ?? "-"
-
-    if league == "MLB" || league == "UEFA" || league == "EPL", state == "in" {
-        let detailText = shortDetail
-        return
-            "\(awayAbbr) \(awayScore ?? "-") - \(homeAbbr) \(homeScore ?? "-")    \(detailText)"
-    }
 
     // PGA Game States
 
     let golferName =
         game.competitions[0].competitors?.first(where: { $0.order == 1 })?.athlete?.displayName ?? "-"
     let golferScore = game.competitions[0].competitors?.first?.score ?? "-"
-    let golfRound = game.competitions[0].status.period
-    let golfRoundText = golfRound.map { "\(prefix)\($0)" } ?? "-"
 
     if league == "PGA" || league == "LPGA", state == "in" {
-        return "\(golferName) \(golferScore)    \(golfRoundText)"
+        return "\(golferName) \(golferScore)"
     }
 
     if league == "PGA" || league == "LPGA", state == "post" {
@@ -51,16 +37,8 @@ func displayMenuBarText(for game: Event, league: String) -> String {
     // Normal State
 
     switch state {
-    case "pre":
-        return "\(game.shortName ?? game.name) - \(formattedTime(from: game.date))"
-
-    case "in":
-        return
-            "\(awayAbbr) \(awayScore ?? "-") - \(homeAbbr) \(homeScore ?? "-")    \(periodText) \(clockText)"
-
-    case "post":
-        return
-            "\(awayAbbr) \(awayScore ?? "-") - \(homeAbbr) \(homeScore ?? "-")    (Final)"
+    case "pre", "in", "post":
+        return "\(awayAbbr) \(awayScore ?? "-") - \(homeAbbr) \(homeScore ?? "-")"
 
     default:
         return game.shortName ?? game.name
