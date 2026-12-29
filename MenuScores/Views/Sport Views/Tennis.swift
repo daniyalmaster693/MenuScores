@@ -99,7 +99,9 @@ struct TennisMenu: View {
 
                                         Menu {
                                             Button {
+                                                menubarTitle = displayTennisMenuBarText(for: competition)
                                                 currentTitle = displayTennisText(for: competition)
+
                                                 currentGameID = competition.id
                                                 currentGameState = competition.status?.type.state ?? "pre"
 

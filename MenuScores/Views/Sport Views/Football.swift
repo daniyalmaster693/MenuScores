@@ -63,7 +63,9 @@ struct FootballMenu: View {
                             ForEach(gamesForDate, id: \.id) { game in
                                 Menu {
                                     Button {
+                                        menubarTitle = displayMenuBarText(for: game, league: league)
                                         currentTitle = displayText(for: game, league: league)
+
                                         currentGameID = game.id
                                         currentGameState = game.status.type.state
 

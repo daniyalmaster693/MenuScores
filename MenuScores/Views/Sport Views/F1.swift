@@ -76,7 +76,9 @@ struct F1Menu: View {
                                         ForEach(racesForDate, id: \.competitionId) { race in
                                             Menu {
                                                 Button {
+                                                    menubarTitle = displayF1MenuBarText(for: race)
                                                     currentTitle = displayF1Text(for: race)
+
                                                     currentGameID = race.competitionId
                                                     currentGameState = race.fullStatus.type.state
 

@@ -59,7 +59,9 @@ struct FightingMenu: View {
                 ForEach(viewModel.fights, id: \.id) { fight in
                     Menu {
                         Button {
+                            menubarTitle = displayFightingMenuBarText(for: fight)
                             currentTitle = displayFightingText(for: fight)
+
                             currentGameID = fight.id
                             currentGameState = fight.status.type.state
 

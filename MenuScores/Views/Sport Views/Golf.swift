@@ -56,7 +56,9 @@ struct GolfMenu: View {
                 ForEach(Array(viewModel.games.enumerated()), id: \.1.id) { _, game in
                     Menu {
                         Button {
+                            menubarTitle = displayMenuBarText(for: game, league: league)
                             currentTitle = displayText(for: game, league: league)
+
                             currentGameID = game.id
                             currentGameState = game.status.type.state
 

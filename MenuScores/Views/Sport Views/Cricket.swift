@@ -60,6 +60,7 @@ struct CricketMenu: View {
                     Menu {
                         Button {
                             currentTitle = displayCricketText(for: cricketGame)
+
                             currentGameID = cricketGame.id
                             currentGameState = cricketGame.fullStatus.type.state
 
