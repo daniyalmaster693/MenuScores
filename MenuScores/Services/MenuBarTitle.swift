@@ -131,25 +131,21 @@ func displayTennisMenuBarText(for competition: TennisCompetition) -> String {
         .map { "\($0.value ?? 0)" }
         .joined(separator: " ") ?? ""
 
-    let time = formattedTime(from: competition.date)
-
     let status = competition.status?.type.state ?? "pre"
-    let set = competition.status?.period ?? 0
 
-    let statusSuffix: String = {
-        switch status {
-        case "pre":
-            return "@ \(time)"
-        case "in":
-            return "    S\(set)"
-        case "post":
-            return "    (Final)"
-        default:
-            return ""
-        }
-    }()
+    switch status {
+    case "pre":
+        return "\(team1) - \(team2)"
 
-    return "\(team1)  \(team1Scores) - \(team2Scores)  \(team2) \(statusSuffix)"
+    case "in":
+        return "\(team1Scores) - \(team2Scores)"
+
+    case "post":
+        return "\(team1Scores) - \(team2Scores)"
+
+    default:
+        return "\(team1) - \(team2)"
+    }
 }
 
 func displayCricketMenuBarText(for cricketGame: CricketEvent) -> String {
