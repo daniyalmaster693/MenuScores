@@ -1356,6 +1356,7 @@ struct MenuScoresApp: App {
         } label: {
             HStack {
                 Image(systemName: "dot.radiowaves.left.and.right")
+                Text(currentTitle)
             }
         }
 
@@ -1409,11 +1410,11 @@ struct MenuScoresApp: App {
             }
         }
 
-        MenuBarExtra(isInserted: $pinnedByMenubar) {
-            DetailedMenuBar()
-        } label: {
-            CompactMenuBar(menubarTitle: $menubartitle)
-        }
-        .menuBarExtraStyle(.window)
+//        MenuBarExtra(isInserted: $pinnedByMenubar) {
+//            DetailedMenuBar()
+//        } label: {
+//            CompactMenuBar(menubarTitle: $menubartitle)
+//        }
+//        .menuBarExtraStyle(.window)
     }
 }
