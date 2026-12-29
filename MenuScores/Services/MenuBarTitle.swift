@@ -164,20 +164,10 @@ func displayCricketMenuBarText(for cricketGame: CricketEvent) -> String {
     let homeScore = cricketGame.competitors[0].score ?? "0"
     let cricketHomeScore = homeScore.components(separatedBy: " ").first ?? homeScore
 
-    let periodText = cricketGame.fullStatus.period ?? 0
-    let clockText = cricketGame.fullStatus.displayClock ?? "-"
-
     switch cricketState {
-    case "pre":
-        return "\(cricketShortName) - \(formattedCricketTime(from: cricketGame.date))"
-
-    case "in":
+    case "pre", "in", "post":
         return
-            "\(awayAbbr) \(cricketAwayScore) - \(homeAbbr) \(cricketHomeScore)    I\(periodText) \(clockText)"
-
-    case "post":
-        return
-            "\(awayAbbr) \(cricketAwayScore) - \(homeAbbr) \(cricketHomeScore)     (Final)"
+            "\(awayAbbr) \(cricketAwayScore) - \(homeAbbr) \(cricketHomeScore)"
 
     default:
         return cricketGame.shortName
