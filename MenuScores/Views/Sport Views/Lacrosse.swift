@@ -17,7 +17,9 @@ struct LacrosseMenu: View {
     @Binding var pinnedByNotch: Bool
     @Binding var pinnedByMenubar: Bool
 
+    @Binding var menubarTitle: String
     @Binding var currentTitle: String
+
     @Binding var currentGameID: String
     @Binding var currentGameState: String
     @Binding var previousGameState: String?
