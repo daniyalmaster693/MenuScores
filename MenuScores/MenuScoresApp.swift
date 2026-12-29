@@ -1412,7 +1412,7 @@ struct MenuScoresApp: App {
         MenuBarExtra(isInserted: $pinnedByMenubar) {
             DetailedMenuBar()
         } label: {
-            CompactMenuBar(currentTitle: $menubartitle)
+            CompactMenuBar(menubarTitle: $menubartitle)
         }
         .menuBarExtraStyle(.window)
     }
