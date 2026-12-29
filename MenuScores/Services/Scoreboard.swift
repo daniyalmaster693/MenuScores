@@ -152,7 +152,7 @@ enum Scoreboard {
         static let pga: () -> URL = {
             URL(
                 string:
-                "https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard?dates=20270121"
+                "https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard"
             )!
         }
 

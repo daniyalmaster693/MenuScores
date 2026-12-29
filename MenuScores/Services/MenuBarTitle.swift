@@ -26,12 +26,8 @@ func displayMenuBarText(for game: Event, league: String) -> String {
         game.competitions[0].competitors?.first(where: { $0.order == 1 })?.athlete?.displayName ?? "-"
     let golferScore = game.competitions[0].competitors?.first?.score ?? "-"
 
-    if league == "PGA" || league == "LPGA", state == "in" {
+    if league == "PGA" || league == "LPGA", state == "in" || state == "post" {
         return "\(golferName) \(golferScore)"
-    }
-
-    if league == "PGA" || league == "LPGA", state == "post" {
-        return "\(golferName)     (Final)"
     }
 
     // Normal State
