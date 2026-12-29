@@ -313,7 +313,7 @@ enum Scoreboard {
         static let ufc: () -> URL = {
             URL(
                 string:
-                "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261212"
+                "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard"
             )!
         }
 
