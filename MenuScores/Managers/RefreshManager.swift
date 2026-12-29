@@ -68,6 +68,7 @@ class RefreshManager: NSObject, ObservableObject {
         league: String,
         fetchURL: () -> URL,
 
+        menubarTitle: Binding<String>,
         currentTitle: Binding<String>,
         currentGameID: Binding<String>,
         currentGameState: Binding<String>,
@@ -84,8 +85,10 @@ class RefreshManager: NSObject, ObservableObject {
             let notificationTitle = displayText(for: updatedGame, league: league)
 
             if pinnedByMenubar.wrappedValue {
+                menubarTitle.wrappedValue = displayMenuBarText(for: updatedGame, league: league)
                 currentTitle.wrappedValue = displayText(for: updatedGame, league: league)
             } else if pinnedByNotch.wrappedValue {
+                menubarTitle.wrappedValue = ""
                 currentTitle.wrappedValue = ""
             }
 
@@ -114,6 +117,7 @@ class RefreshManager: NSObject, ObservableObject {
         league: String,
         fetchURL: () -> URL,
 
+        menubarTitle: Binding<String>,
         currentTitle: Binding<String>,
         currentGameID: Binding<String>,
         currentGameState: Binding<String>,
@@ -137,11 +141,14 @@ class RefreshManager: NSObject, ObservableObject {
 
             if pinnedByMenubar.wrappedValue {
                 if league == "F1" {
+                    menubarTitle.wrappedValue = displayF1MenuBarText(for: race)
                     currentTitle.wrappedValue = displayF1Text(for: race)
                 } else {
+                    menubarTitle.wrappedValue = displayRacingMenuBarText(for: race)
                     currentTitle.wrappedValue = displayRacingText(for: race)
                 }
             } else if pinnedByNotch.wrappedValue {
+                menubarTitle.wrappedValue = ""
                 currentTitle.wrappedValue = ""
             }
 
@@ -170,6 +177,7 @@ class RefreshManager: NSObject, ObservableObject {
         league: String,
         fetchURL: () -> URL,
 
+        menubarTitle: Binding<String>,
         currentTitle: Binding<String>,
         currentGameID: Binding<String>,
         currentGameState: Binding<String>,
@@ -186,8 +194,10 @@ class RefreshManager: NSObject, ObservableObject {
             let notificationTitle = displayFightingText(for: fight)
 
             if pinnedByMenubar.wrappedValue {
+                menubarTitle.wrappedValue = displayFightingMenuBarText(for: fight)
                 currentTitle.wrappedValue = displayFightingText(for: fight)
             } else if pinnedByNotch.wrappedValue {
+                menubarTitle.wrappedValue = ""
                 currentTitle.wrappedValue = ""
             }
 
@@ -216,6 +226,7 @@ class RefreshManager: NSObject, ObservableObject {
         league: String,
         fetchURL: () -> URL,
 
+        menubarTitle: Binding<String>,
         currentTitle: Binding<String>,
         currentGameID: Binding<String>,
         currentGameState: Binding<String>,
@@ -236,8 +247,10 @@ class RefreshManager: NSObject, ObservableObject {
             let notificationTitle = displayTennisText(for: updatedCompetition)
 
             if pinnedByMenubar.wrappedValue {
+                menubarTitle.wrappedValue = displayTennisMenuBarText(for: updatedCompetition)
                 currentTitle.wrappedValue = displayTennisText(for: updatedCompetition)
             } else if pinnedByNotch.wrappedValue {
+                menubarTitle.wrappedValue = ""
                 currentTitle.wrappedValue = ""
             }
 
@@ -266,6 +279,7 @@ class RefreshManager: NSObject, ObservableObject {
         league: String,
         fetchURL: () -> URL,
 
+        menubarTitle: Binding<String>,
         currentTitle: Binding<String>,
         currentGameID: Binding<String>,
         currentGameState: Binding<String>,
@@ -282,8 +296,10 @@ class RefreshManager: NSObject, ObservableObject {
             let notificationTitle = displayCricketText(for: cricketGame)
 
             if pinnedByMenubar.wrappedValue {
+                menubarTitle.wrappedValue = displayCricketMenuBarText(for: cricketGame)
                 currentTitle.wrappedValue = displayCricketText(for: cricketGame)
             } else if pinnedByNotch.wrappedValue {
+                menubarTitle.wrappedValue = ""
                 currentTitle.wrappedValue = ""
             }
 
@@ -316,6 +332,7 @@ class RefreshManager: NSObject, ObservableObject {
         league: String,
         fetchURL: () -> URL,
 
+        menubarTitle: Binding<String>,
         currentTitle: Binding<String>,
         currentGameID: Binding<String>,
         currentGameState: Binding<String>,
@@ -334,6 +351,7 @@ class RefreshManager: NSObject, ObservableObject {
                     viewModel: viewModel,
                     league: league,
                     fetchURL: fetchURL,
+                    menubarTitle: menubarTitle,
                     currentTitle: currentTitle,
                     currentGameID: currentGameID,
                     currentGameState: currentGameState,
@@ -350,6 +368,7 @@ class RefreshManager: NSObject, ObservableObject {
                     viewModel: racingViewModel,
                     league: league,
                     fetchURL: fetchURL,
+                    menubarTitle: menubarTitle,
                     currentTitle: currentTitle,
                     currentGameID: currentGameID,
                     currentGameState: currentGameState,
@@ -366,6 +385,7 @@ class RefreshManager: NSObject, ObservableObject {
                     viewModel: tennisViewModel,
                     league: league,
                     fetchURL: fetchURL,
+                    menubarTitle: menubarTitle,
                     currentTitle: currentTitle,
                     currentGameID: currentGameID,
                     currentGameState: currentGameState,
@@ -382,6 +402,7 @@ class RefreshManager: NSObject, ObservableObject {
                     viewModel: fightingViewModel,
                     league: league,
                     fetchURL: fetchURL,
+                    menubarTitle: menubarTitle,
                     currentTitle: currentTitle,
                     currentGameID: currentGameID,
                     currentGameState: currentGameState,
@@ -398,6 +419,7 @@ class RefreshManager: NSObject, ObservableObject {
                     viewModel: cricketViewModel,
                     league: league,
                     fetchURL: fetchURL,
+                    menubarTitle: menubarTitle,
                     currentTitle: currentTitle,
                     currentGameID: currentGameID,
                     currentGameState: currentGameState,
@@ -416,7 +438,9 @@ class RefreshManager: NSObject, ObservableObject {
     func startTimer(
         currentGameID: Binding<String>,
         currentGameState: Binding<String>,
+        menubarTitle: Binding<String>,
         currentTitle: Binding<String>
+
     ) {
         timer?.invalidate()
 
@@ -433,6 +457,7 @@ class RefreshManager: NSObject, ObservableObject {
                     await FavoritesManager.shared.checkForFavorites(
                         currentGameID,
                         currentGameState,
+                        menubarTitle,
                         currentTitle
                     )
                 }
@@ -445,6 +470,7 @@ class RefreshManager: NSObject, ObservableObject {
         for league: String,
         currentGameID: Binding<String>,
         currentGameState: Binding<String>,
+        menubarTitle: Binding<String>,
         currentTitle: Binding<String>,
         action: @escaping () -> Void
     ) {
@@ -458,6 +484,7 @@ class RefreshManager: NSObject, ObservableObject {
             startTimer(
                 currentGameID: currentGameID,
                 currentGameState: currentGameState,
+                menubarTitle: menubarTitle,
                 currentTitle: currentTitle
             )
         }

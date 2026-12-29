@@ -138,12 +138,15 @@ class FavoritesManager: ObservableObject {
         league: String,
         currentGameID: Binding<String>,
         currentGameState: Binding<String>,
+        menubarTitle: Binding<String>,
         currentTitle: Binding<String>
     ) async {
         isAutoPinned = true
 
         currentGameID.wrappedValue = game.id
         currentGameState.wrappedValue = game.status.type.state
+
+        menubarTitle.wrappedValue = ""
         currentTitle.wrappedValue = ""
 
         await NotchViewModel.shared.pinGame(
@@ -162,6 +165,7 @@ class FavoritesManager: ObservableObject {
         league: String,
         currentGameID: Binding<String>,
         currentGameState: Binding<String>,
+        menubarTitle: Binding<String>,
         currentTitle: Binding<String>
     ) async {
         isAutoPinned = true
@@ -176,6 +180,8 @@ class FavoritesManager: ObservableObject {
 
         currentGameID.wrappedValue = raceID
         currentGameState.wrappedValue = race.fullStatus.type.state
+
+        menubarTitle.wrappedValue = ""
         currentTitle.wrappedValue = ""
 
         await NotchViewModel.shared.pinGame(
@@ -193,11 +199,14 @@ class FavoritesManager: ObservableObject {
         league: String,
         currentGameID: Binding<String>,
         currentGameState: Binding<String>,
+        menubarTitle: Binding<String>,
         currentTitle: Binding<String>
     ) async {
         isAutoPinned = true
 
+        menubarTitle.wrappedValue = displayMenuBarText(for: game, league: league)
         currentTitle.wrappedValue = displayText(for: game, league: league)
+
         currentGameID.wrappedValue = game.id
         currentGameState.wrappedValue = game.status.type.state
     }
@@ -208,14 +217,17 @@ class FavoritesManager: ObservableObject {
         league: String,
         currentGameID: Binding<String>,
         currentGameState: Binding<String>,
+        menubarTitle: Binding<String>,
         currentTitle: Binding<String>
     ) async {
         isAutoPinned = true
 
         if league == "F1" {
+            menubarTitle.wrappedValue = displayF1MenuBarText(for: race)
             currentTitle.wrappedValue = displayF1Text(for: race)
             currentGameID.wrappedValue = race.competitionId
         } else {
+            menubarTitle.wrappedValue = displayRacingMenuBarText(for: race)
             currentTitle.wrappedValue = displayRacingText(for: race)
             currentGameID.wrappedValue = race.id
         }
@@ -227,11 +239,14 @@ class FavoritesManager: ObservableObject {
     func clearFinishedGame(
         currentGameID: Binding<String>,
         currentGameState: Binding<String>,
+        menubarTitle: Binding<String>,
         currentTitle: Binding<String>
     ) async {
         isAutoPinned = false
 
+        menubarTitle.wrappedValue = ""
         currentTitle.wrappedValue = ""
+
         currentGameID.wrappedValue = ""
         currentGameState.wrappedValue = ""
 
@@ -430,6 +445,7 @@ class FavoritesManager: ObservableObject {
     func checkForFavorites(
         _ currentGameID: Binding<String>,
         _ currentGameState: Binding<String>,
+        _ menubarTitle: Binding<String>,
         _ currentTitle: Binding<String>
     ) async {
         @AppStorage("autoPinFavorites") var autoPinFavorites = false
@@ -451,6 +467,7 @@ class FavoritesManager: ObservableObject {
                     await clearFinishedGame(
                         currentGameID: currentGameID,
                         currentGameState: currentGameState,
+                        menubarTitle: menubarTitle,
                         currentTitle: currentTitle
                     )
                 }
@@ -471,15 +488,19 @@ class FavoritesManager: ObservableObject {
             switch currentGame {
             case .normal(let game):
                 if selectedPinType == .menubar {
+                    menubarTitle.wrappedValue = displayMenuBarText(for: game, league: currentLeague)
                     currentTitle.wrappedValue = displayText(for: game, league: currentLeague)
+
                 } else if selectedPinType == .notch {
                     NotchViewModel.shared.game = game
                 }
             case .racing(let race, let leagueKey):
                 if selectedPinType == .menubar {
                     if leagueKey == "F1" {
+                        menubarTitle.wrappedValue = displayF1MenuBarText(for: race)
                         currentTitle.wrappedValue = displayF1Text(for: race)
                     } else {
+                        menubarTitle.wrappedValue = displayRacingMenuBarText(for: race)
                         currentTitle.wrappedValue = displayRacingText(for: race)
                     }
                 } else if selectedPinType == .notch {
@@ -504,6 +525,7 @@ class FavoritesManager: ObservableObject {
                             league: currentLeague,
                             currentGameID: currentGameID,
                             currentGameState: currentGameState,
+                            menubarTitle: menubarTitle,
                             currentTitle: currentTitle
                         )
                     } else {
@@ -512,6 +534,7 @@ class FavoritesManager: ObservableObject {
                             league: currentLeague,
                             currentGameID: currentGameID,
                             currentGameState: currentGameState,
+                            menubarTitle: menubarTitle,
                             currentTitle: currentTitle
                         )
                     }
@@ -526,6 +549,7 @@ class FavoritesManager: ObservableObject {
                             league: currentLeague,
                             currentGameID: currentGameID,
                             currentGameState: currentGameState,
+                            menubarTitle: menubarTitle,
                             currentTitle: currentTitle
                         )
                     } else {
@@ -534,6 +558,7 @@ class FavoritesManager: ObservableObject {
                             league: currentLeague,
                             currentGameID: currentGameID,
                             currentGameState: currentGameState,
+                            menubarTitle: menubarTitle,
                             currentTitle: currentTitle
                         )
                     }
