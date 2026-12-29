@@ -143,6 +143,7 @@ struct GolfMenu: View {
                 for: league,
                 currentGameID: $currentGameID,
                 currentGameState: $currentGameState,
+                menubarTitle: $menubarTitle,
                 currentTitle: $currentTitle
             ) {
                 Task {
@@ -150,6 +151,7 @@ struct GolfMenu: View {
                         viewModel: viewModel,
                         league: league,
                         fetchURL: fetchURL,
+                        menubarTitle: $menubarTitle,
                         currentTitle: $currentTitle,
                         currentGameID: $currentGameID,
                         currentGameState: $currentGameState,

@@ -145,6 +145,7 @@ struct SoccerMenu: View {
                 for: league,
                 currentGameID: $currentGameID,
                 currentGameState: $currentGameState,
+                menubarTitle: $menubarTitle,
                 currentTitle: $currentTitle
             ) {
                 Task {
@@ -152,6 +153,7 @@ struct SoccerMenu: View {
                         viewModel: viewModel,
                         league: league,
                         fetchURL: fetchURL,
+                        menubarTitle: $menubarTitle,
                         currentTitle: $currentTitle,
                         currentGameID: $currentGameID,
                         currentGameState: $currentGameState,
