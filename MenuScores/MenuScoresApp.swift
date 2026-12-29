@@ -1289,7 +1289,6 @@ struct MenuScoresApp: App {
         } label: {
             HStack {
                 Image(systemName: "dot.radiowaves.left.and.right")
-//                Text(currentTitle)
             }
         }
 
