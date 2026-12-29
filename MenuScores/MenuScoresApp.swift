@@ -1159,6 +1159,12 @@ struct MenuScoresApp: App {
             }
         }
 
+        MenuBarExtra {
+            DetailedMenuBar()
+        } label: {
+            CompactMenuBar()
+        }
+        .menuBarExtraStyle(.window)
         .commands {
             CommandGroup(after: .appInfo) {
                 Button {
