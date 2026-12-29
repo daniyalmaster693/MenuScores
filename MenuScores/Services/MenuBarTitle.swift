@@ -50,13 +50,9 @@ func displayF1MenuBarText(for race: RaceEvent) -> String {
     case "pre":
         return "\(race.competitionType?.text ?? "Race") - \(formattedRaceTime(from: race.date))"
 
-    case "in":
+    case "in", "post":
         return
             "\(driverName)     L\(lap)"
-
-    case "post":
-        return
-            "\(driverName)     (Final)"
 
     default:
         return race.shortName
@@ -72,13 +68,9 @@ func displayRacingMenuBarText(for race: RaceEvent) -> String {
     case "pre":
         return "\(race.shortName) - \(formattedRaceTime(from: race.date))"
 
-    case "in":
+    case "in", "post":
         return
             "\(driverName)     L\(lap)"
-
-    case "post":
-        return
-            "\(driverName)     (Final)"
 
     default:
         return race.shortName
