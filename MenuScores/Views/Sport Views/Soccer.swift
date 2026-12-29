@@ -14,8 +14,8 @@ struct SoccerMenu: View {
     let league: String
     let fetchURL: () -> URL
 
-    @State private var pinnedByNotch = false
-    @State private var pinnedByMenubar = false
+    @Binding var pinnedByNotch: Bool
+    @Binding var pinnedByMenubar: Bool
 
     @Binding var currentTitle: String
     @Binding var currentGameID: String
