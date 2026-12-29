@@ -8,11 +8,13 @@
 import SwiftUI
 
 struct CompactMenuBar: View {
+    @Binding var currentTitle: String
+
     var body: some View {
         HStack(spacing: 6) {
             HStack {
-                Text("TOR 3 - 2 MTL")
-                    .contentTransition(.numericText(countsDown: false))
+//                Text("TOR 3 - 2 MTL")
+                Text(currentTitle)
                     .font(.system(size: 13, weight: .semibold))
             }
         }
