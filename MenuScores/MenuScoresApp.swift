@@ -1234,6 +1234,9 @@ struct MenuScoresApp: App {
             Button {
                 FavoritesManager.shared.dismissAutoPinnedGame(currentGameID)
 
+                pinnedByNotch = false
+                pinnedByMenubar = false
+
                 currentTitle = ""
                 currentGameID = ""
                 currentGameState = ""
@@ -1286,16 +1289,10 @@ struct MenuScoresApp: App {
         } label: {
             HStack {
                 Image(systemName: "dot.radiowaves.left.and.right")
-                Text(currentTitle)
+//                Text(currentTitle)
             }
         }
 
-        MenuBarExtra {
-            DetailedMenuBar()
-        } label: {
-            CompactMenuBar()
-        }
-        .menuBarExtraStyle(.window)
         .commands {
             CommandGroup(after: .appInfo) {
                 Button {
@@ -1345,5 +1342,12 @@ struct MenuScoresApp: App {
                 }
             }
         }
+
+        MenuBarExtra(isInserted: $pinnedByMenubar) {
+            DetailedMenuBar()
+        } label: {
+            CompactMenuBar()
+        }
+        .menuBarExtraStyle(.window)
     }
 }
