@@ -1614,6 +1614,42 @@ struct Info: View {
                             }
                             .frame(height: 22)
                             .padding(.top, 10)
+                        } else if cricketGame.fullStatus.type.state == "post", let headline = cricketGame.fullStatus.longSummary, !headline.isEmpty {
+                            GeometryReader { geo in
+                                HStack(alignment: .center, spacing: 10) {
+                                    Capsule()
+                                        .fill(.white)
+                                        .frame(width: 3, height: 16)
+
+                                    ZStack {
+                                        let font = NSFont.systemFont(ofSize: 14, weight: .medium)
+                                        let textWidth = (headline as NSString).size(withAttributes: [.font: font]).width
+
+                                        if textWidth < geo.size.width {
+                                            Text(headline)
+                                                .font(.system(size: 14, weight: .medium))
+                                                .fixedSize()
+                                        } else {
+                                            MarqueeText($headlineText,
+                                                        font: .system(size: 14, weight: .medium),
+                                                        nsFont: .body,
+                                                        textColor: .white,
+                                                        frameWidth: geo.size.width - 23)
+                                                .onAppear {
+                                                    headlineText = headline
+                                                }
+                                                .onChange(of: headline) { newText in
+                                                    headlineText = newText
+                                                }
+                                        }
+                                    }
+                                }
+                                .frame(minWidth: geo.size.width, alignment: .center)
+                                .padding(.horizontal, 5)
+                                .frame(height: 22)
+                            }
+                            .frame(height: 22)
+                            .padding(.top, 10)
                         }
 
                         if cricketGame.fullStatus.type.state == "pre" {
