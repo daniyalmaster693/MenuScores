@@ -67,14 +67,14 @@ struct LeagueSettingsView: View {
     @AppStorage("enablePSL") private var enablePSL = false
     @AppStorage("enableLPL") private var enableLPL = false
     @AppStorage("enableBPL") private var enableBPL = false
-    @AppStorage("enableBBL") private var enableBBL = false
     @AppStorage("enableWPL") private var enableWPL = false
     @AppStorage("enableWBBL") private var enableWBBL = false
+    @AppStorage("enableBBL") private var enableBBL = false
     @AppStorage("enableMLC") private var enableMLC = false
-    @AppStorage("enableSA20") private var enableSA20 = false
-    @AppStorage("enableILT20") private var enableILT20 = false
     @AppStorage("enableTHM100") private var enableTHM100 = false
     @AppStorage("enableTHW100") private var enableTHW100 = false
+    @AppStorage("enableSA20") private var enableSA20 = false
+    @AppStorage("enableILT20") private var enableILT20 = false
 
     @AppStorage("enableNLL") private var enableNLL = false
     @AppStorage("enablePLL") private var enablePLL = false
@@ -184,14 +184,14 @@ struct LeagueSettingsView: View {
                                 enablePSL = false
                                 enableLPL = false
                                 enableBPL = false
-                                enableBBL = false
                                 enableWPL = false
+                                enableBBL = false
                                 enableWBBL = false
                                 enableMLC = false
-                                enableSA20 = false
-                                enableILT20 = false
                                 enableTHM100 = false
                                 enableTHW100 = false
+                                enableSA20 = false
+                                enableILT20 = false
                                 enableNLL = false
                                 enablePLL = false
                                 enableLNCAAM = false

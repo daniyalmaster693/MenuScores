@@ -288,7 +288,7 @@ class FavoritesManager: ObservableObject {
         mls: GamesListView, nwsl: GamesListView, mex: GamesListView, fra: GamesListView,
         ned: GamesListView, por: GamesListView, epl: GamesListView, wepl: GamesListView,
         esp: GamesListView, ger: GamesListView, ita: GamesListView, tur: GamesListView, bra1: GamesListView, bra2: GamesListView, ksa: GamesListView,
-        ipl: CricketListView, psl: CricketListView, lpl: CricketListView, bpl: CricketListView, bbl: CricketListView, wpl: CricketListView, wbbl: CricketListView, mlc: CricketListView, sa20: CricketListView, ilt20: CricketListView, thm100: CricketListView, thw100: CricketListView,
+        ipl: CricketListView, psl: CricketListView, lpl: CricketListView, bpl: CricketListView, wpl: CricketListView, bbl: CricketListView, wbbl: CricketListView, mlc: CricketListView, thm100: CricketListView, thw100: CricketListView, sa20: CricketListView, ilt20: CricketListView,
         nll: GamesListView, pll: GamesListView, lncaam: GamesListView, lncaaf: GamesListView,
         vncaam: GamesListView, vncaaf: GamesListView,
         omihc: GamesListView, owihc: GamesListView, omb: GamesListView, owb: GamesListView, omc: CricketListView, owc: CricketListView,
@@ -342,12 +342,13 @@ class FavoritesManager: ObservableObject {
         leagueVMs["LPL"] = lpl
         leagueVMs["BPL"] = bpl
         leagueVMs["WPL"] = wpl
+        leagueVMs["BBL"] = bbl
         leagueVMs["WBBL"] = wbbl
         leagueVMs["MLC"] = mlc
-        leagueVMs["SA20"] = sa20
-        leagueVMs["ILT20"] = ilt20
         leagueVMs["THM100"] = thm100
         leagueVMs["THW100"] = thw100
+        leagueVMs["SA20"] = sa20
+        leagueVMs["ILT20"] = ilt20
         leagueVMs["NLL"] = nll
         leagueVMs["PLL"] = pll
         leagueVMs["LNCAAM"] = lncaam

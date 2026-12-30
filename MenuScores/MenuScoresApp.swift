@@ -80,14 +80,14 @@ struct MenuScoresApp: App {
     @AppStorage("enablePSL") private var enablePSL = false
     @AppStorage("enableLPL") private var enableLPL = false
     @AppStorage("enableBPL") private var enableBPL = false
-    @AppStorage("enableBBL") private var enableBBL = false
     @AppStorage("enableWPL") private var enableWPL = false
+    @AppStorage("enableBBL") private var enableBBL = false
     @AppStorage("enableWBBL") private var enableWBBL = false
     @AppStorage("enableMLC") private var enableMLC = false
-    @AppStorage("enableSA20") private var enableSA20 = false
-    @AppStorage("enableILT20") private var enableILT20 = false
     @AppStorage("enableTHM100") private var enableTHM100 = false
     @AppStorage("enableTHW100") private var enableTHW100 = false
+    @AppStorage("enableSA20") private var enableSA20 = false
+    @AppStorage("enableILT20") private var enableILT20 = false
 
     @AppStorage("enableNLL") private var enableNLL = false
     @AppStorage("enablePLL") private var enablePLL = false
@@ -197,14 +197,14 @@ struct MenuScoresApp: App {
     @StateObject private var pslVM = CricketListView()
     @StateObject private var lplVM = CricketListView()
     @StateObject private var bplVM = CricketListView()
-    @StateObject private var bblVM = CricketListView()
     @StateObject private var wplVM = CricketListView()
+    @StateObject private var bblVM = CricketListView()
     @StateObject private var wbblVM = CricketListView()
     @StateObject private var mlcVM = CricketListView()
-    @StateObject private var sa20VM = CricketListView()
-    @StateObject private var ilt20VM = CricketListView()
     @StateObject private var thm100VM = CricketListView()
     @StateObject private var thw100VM = CricketListView()
+    @StateObject private var sa20VM = CricketListView()
+    @StateObject private var ilt20VM = CricketListView()
 
     @StateObject private var nllVM = GamesListView()
     @StateObject private var pllVM = GamesListView()
@@ -1000,12 +1000,12 @@ struct MenuScoresApp: App {
                 )
             }
 
-            if enableBBL {
+            if enableWPL {
                 CricketMenu(
-                    title: "BBL",
-                    viewModel: bblVM,
-                    league: "BBL",
-                    fetchURL: Scoreboard.Urls.bbl,
+                    title: "WPL",
+                    viewModel: wplVM,
+                    league: "WPL",
+                    fetchURL: Scoreboard.Urls.wpl,
                     pinnedByNotch: $pinnedByNotch,
                     pinnedByMenubar: $pinnedByMenubar,
                     menubarTitle: $menubartitle,
@@ -1016,12 +1016,12 @@ struct MenuScoresApp: App {
                 )
             }
 
-            if enableWPL {
+            if enableBBL {
                 CricketMenu(
-                    title: "WPL",
-                    viewModel: wplVM,
-                    league: "WPL",
-                    fetchURL: Scoreboard.Urls.wpl,
+                    title: "BBL",
+                    viewModel: bblVM,
+                    league: "BBL",
+                    fetchURL: Scoreboard.Urls.bbl,
                     pinnedByNotch: $pinnedByNotch,
                     pinnedByMenubar: $pinnedByMenubar,
                     menubarTitle: $menubartitle,
@@ -1064,38 +1064,6 @@ struct MenuScoresApp: App {
                 )
             }
 
-            if enableSA20 {
-                CricketMenu(
-                    title: "SA20",
-                    viewModel: sa20VM,
-                    league: "SA20",
-                    fetchURL: Scoreboard.Urls.sa20,
-                    pinnedByNotch: $pinnedByNotch,
-                    pinnedByMenubar: $pinnedByMenubar,
-                    menubarTitle: $menubartitle,
-                    currentTitle: $currentTitle,
-                    currentGameID: $currentGameID,
-                    currentGameState: $currentGameState,
-                    previousGameState: $previousGameState
-                )
-            }
-
-            if enableILT20 {
-                CricketMenu(
-                    title: "ILT20",
-                    viewModel: ilt20VM,
-                    league: "ILT20",
-                    fetchURL: Scoreboard.Urls.ilt20,
-                    pinnedByNotch: $pinnedByNotch,
-                    pinnedByMenubar: $pinnedByMenubar,
-                    menubarTitle: $menubartitle,
-                    currentTitle: $currentTitle,
-                    currentGameID: $currentGameID,
-                    currentGameState: $currentGameState,
-                    previousGameState: $previousGameState
-                )
-            }
-
             if enableTHM100 {
                 CricketMenu(
                     title: "The Hundred Men",
@@ -1118,6 +1086,38 @@ struct MenuScoresApp: App {
                     viewModel: thw100VM,
                     league: "THW100",
                     fetchURL: Scoreboard.Urls.thw100,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableSA20 {
+                CricketMenu(
+                    title: "SA20",
+                    viewModel: sa20VM,
+                    league: "SA20",
+                    fetchURL: Scoreboard.Urls.sa20,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableILT20 {
+                CricketMenu(
+                    title: "ILT20",
+                    viewModel: ilt20VM,
+                    league: "ILT20",
+                    fetchURL: Scoreboard.Urls.ilt20,
                     pinnedByNotch: $pinnedByNotch,
                     pinnedByMenubar: $pinnedByMenubar,
                     menubarTitle: $menubartitle,
@@ -1496,14 +1496,14 @@ struct MenuScoresApp: App {
                         psl: pslVM,
                         lpl: lplVM,
                         bpl: bplVM,
-                        bbl: bblVM,
                         wpl: wplVM,
+                        bbl: bblVM,
                         wbbl: wbblVM,
                         mlc: mlcVM,
-                        sa20: sa20VM,
-                        ilt20: ilt20VM,
                         thm100: thm100VM,
                         thw100: thw100VM,
+                        sa20: sa20VM,
+                        ilt20: ilt20VM,
                         nll: nllVM,
                         pll: pllVM,
                         lncaam: lncaamVM,

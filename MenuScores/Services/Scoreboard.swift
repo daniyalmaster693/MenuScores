@@ -345,10 +345,10 @@ enum Scoreboard {
             )!
         }
 
-        static let bbl: () -> URL = {
+        static let cpl: () -> URL = {
             URL(
                 string:
-                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8044"
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8623"
             )!
         }
 
@@ -356,6 +356,13 @@ enum Scoreboard {
             URL(
                 string:
                 "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=21282"
+            )!
+        }
+
+        static let bbl: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8044"
             )!
         }
 
@@ -373,20 +380,6 @@ enum Scoreboard {
             )!
         }
 
-        static let sa20: () -> URL = {
-            URL(
-                string:
-                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=21275"
-            )!
-        }
-
-        static let ilt20: () -> URL = {
-            URL(
-                string:
-                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=20921"
-            )!
-        }
-
         static let thm100: () -> URL = {
             URL(
                 string:
@@ -398,6 +391,20 @@ enum Scoreboard {
             URL(
                 string:
                 "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=21376"
+            )!
+        }
+
+        static let sa20: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=21275"
+            )!
+        }
+
+        static let ilt20: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=20921"
             )!
         }
 
