@@ -83,6 +83,28 @@ func periodPrefix(for league: String) -> String {
         return "R"
     case "IPL":
         return "I"
+    case "PSL":
+        return "I"
+    case "LPL":
+        return "I"
+    case "BPL":
+        return "I"
+    case "BBL":
+        return "I"
+    case "WPL":
+        return "I"
+    case "WBBL":
+        return "I"
+    case "MLC":
+        return "I"
+    case "SA20":
+        return "I"
+    case "ILT20":
+        return "I"
+    case "THM100":
+        return "I"
+    case "THW100":
+        return "I"
     case "NLL":
         return "Q"
     case "PLL":
