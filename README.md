@@ -91,15 +91,15 @@ xattr -dr com.apple.quarantine /Applications/MenuScores.app
 - [x] ~Notch Display for Games~
 - [x] ~Detailed Leaderboards for F1~
 - [x] ~Recent plays and additional game info in the notch~
-- [x] ~Headline features for pre game and post game matchups~
+- [x] ~Headline for pre game and post game matchups~
 - [x] ~Automatically pin games to the notch or menubar (favorite teams feature)~
 - [x] ~Tennis Integration~
-- [x] ~Multi day schedules and scores~
 - [x] ~Automatic notch expansion for score changes~
 - [x] ~UFC Integration~
 - [x] ~F1 Support for different competition types (qualifying, sprint races, etc)~
 - [ ] Dynamic Island Integration
 - [ ] Cricket Integration
+- [ ] The return of multi day schedules and scores
 - [ ] Updated Menubar Views and custom Menubar Score Component
 - [ ] Support for Pinning Multiple Games
 
