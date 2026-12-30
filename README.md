@@ -29,7 +29,7 @@
 
 ## Supported Sports
 
-MenuScores supports 60+ leagues across 13 different sports.
+MenuScores supports 90+ leagues across 12 different sports.
 
 See [LEAGUES.md](LEAGUES.md) for the complete list.
 
@@ -84,7 +84,7 @@ xattr -dr com.apple.quarantine /Applications/MenuScores.app
 8. If you manually clear an auto pin game, the app will not auto pin that game again (unless you restart the app).
 9. Once an auto pin game finishes, it will automatically be cleared from the notch/menubar.
 
-**Note:** the Auto Pin feature supports all leagues except ATP, WTA, and UFC.
+**Note:** the Auto Pin feature supports all leagues except ATP, WTA, UFC, and Cricket Leagues.
 
 ## Roadmap
 
