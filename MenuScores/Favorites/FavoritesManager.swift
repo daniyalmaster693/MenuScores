@@ -288,10 +288,9 @@ class FavoritesManager: ObservableObject {
         mls: GamesListView, nwsl: GamesListView, mex: GamesListView, fra: GamesListView,
         ned: GamesListView, por: GamesListView, epl: GamesListView, wepl: GamesListView,
         esp: GamesListView, ger: GamesListView, ita: GamesListView, tur: GamesListView, bra1: GamesListView, bra2: GamesListView, ksa: GamesListView,
-        ipl: CricketListView, wpl: CricketListView, psl: CricketListView, lpl: CricketListView, bpl: CricketListView, bbl: CricketListView, wbbl: CricketListView, mlc: CricketListView, thm100: CricketListView, thw100: CricketListView, sa20: CricketListView, ilt20: CricketListView,
         nll: GamesListView, pll: GamesListView, lncaam: GamesListView, lncaaf: GamesListView,
         vncaam: GamesListView, vncaaf: GamesListView,
-        omihc: GamesListView, owihc: GamesListView, omb: GamesListView, owb: GamesListView, omc: CricketListView, owc: CricketListView,
+        omihc: GamesListView, owihc: GamesListView, omb: GamesListView, owb: GamesListView,
         ffwc: GamesListView, ffwwc: GamesListView, ffwcquefa: GamesListView,
         conmebol: GamesListView, concacaf: GamesListView, caf: GamesListView,
         afc: GamesListView, ofc: GamesListView
@@ -337,18 +336,6 @@ class FavoritesManager: ObservableObject {
         leagueVMs["BRA1"] = bra1
         leagueVMs["BRA2"] = bra2
         leagueVMs["KSA"] = ksa
-        leagueVMs["IPL"] = ipl
-        leagueVMs["WPL"] = wpl
-        leagueVMs["PSL"] = psl
-        leagueVMs["LPL"] = lpl
-        leagueVMs["BPL"] = bpl
-        leagueVMs["BBL"] = bbl
-        leagueVMs["WBBL"] = wbbl
-        leagueVMs["MLC"] = mlc
-        leagueVMs["THM100"] = thm100
-        leagueVMs["THW100"] = thw100
-        leagueVMs["SA20"] = sa20
-        leagueVMs["ILT20"] = ilt20
         leagueVMs["NLL"] = nll
         leagueVMs["PLL"] = pll
         leagueVMs["LNCAAM"] = lncaam
@@ -359,8 +346,6 @@ class FavoritesManager: ObservableObject {
         leagueVMs["OWIHC"] = owihc
         leagueVMs["OMB"] = omb
         leagueVMs["OWB"] = owb
-        leagueVMs["OMC"] = omc
-        leagueVMs["OWC"] = owc
         leagueVMs["FFWC"] = ffwc
         leagueVMs["FFWWC"] = ffwwc
         leagueVMs["FFWCQUEFA"] = ffwcquefa
