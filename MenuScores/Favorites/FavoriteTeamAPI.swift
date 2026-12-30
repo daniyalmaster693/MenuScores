@@ -63,6 +63,19 @@ enum FavoriteTeams {
         "PGA": LeagueInfo(sport: "golf", league: "pga", displayName: "PGA"),
         "LPGA": LeagueInfo(sport: "golf", league: "lpga", displayName: "LPGA"),
 
+        "IPL": LeagueInfo(sport: "cricket", league: "ipl", displayName: "IPL"),
+        "PSL": LeagueInfo(sport: "cricket", league: "psl", displayName: "PSL"),
+        "LPL": LeagueInfo(sport: "cricket", league: "lpl", displayName: "LPL"),
+        "BPL": LeagueInfo(sport: "cricket", league: "bpl", displayName: "BPL"),
+        "BBL": LeagueInfo(sport: "cricket", league: "bbl", displayName: "BBL"),
+        "WPL": LeagueInfo(sport: "cricket", league: "wpl", displayName: "WPL"),
+        "WBBL": LeagueInfo(sport: "cricket", league: "wbbl", displayName: "WBBL"),
+        "MLC": LeagueInfo(sport: "cricket", league: "mlc", displayName: "MLC"),
+        "SA20": LeagueInfo(sport: "cricket", league: "sa20", displayName: "SA20"),
+        "ILT20": LeagueInfo(sport: "cricket", league: "ilt20", displayName: "ILT20"),
+        "THM100": LeagueInfo(sport: "cricket", league: "thm100", displayName: "The Hundred Men's"),
+        "THW100": LeagueInfo(sport: "cricket", league: "thw100", displayName: "The Hundred Women's"),
+
         "NLL": LeagueInfo(sport: "lacrosse", league: "nll", displayName: "NLL"),
         "PLL": LeagueInfo(sport: "lacrosse", league: "pll", displayName: "PLL"),
         "LNCAAM": LeagueInfo(sport: "lacrosse", league: "mens-college-lacrosse", displayName: "NCAA M Lacrosse"),
@@ -75,6 +88,8 @@ enum FavoriteTeams {
         "OWIHC": LeagueInfo(sport: "hockey", league: "olympics-womens-ice-hockey", displayName: "Women's Olympic Hockey"),
         "OMB": LeagueInfo(sport: "basketball", league: "olympics-men-basketball", displayName: "Men's Olympic Basketball"),
         "OWB": LeagueInfo(sport: "basketball", league: "olympics-womens-basketball", displayName: "Women's Olympic Basketball"),
+        "OMC": LeagueInfo(sport: "cricket", league: "olympics-mens-cricket", displayName: "Men's Olympic Cricket"),
+        "OWC": LeagueInfo(sport: "cricket", league: "olympics-womens-cricket", displayName: "Women's Olympic Cricket"),
 
         "FFWC": LeagueInfo(sport: "soccer", league: "fifa.world", displayName: "FIFA World Cup"),
         "FFWWC": LeagueInfo(sport: "soccer", league: "fifa.wwc", displayName: "FIFA Women's World Cup"),
@@ -177,6 +192,18 @@ enum FavoriteTeams {
             case "BRA1": return defaults.bool(forKey: "enableBRA1")
             case "BRA2": return defaults.bool(forKey: "enableBRA2")
             case "KSA": return defaults.bool(forKey: "enableKSA")
+            case "IPL": return defaults.bool(forKey: "enableIPL")
+            case "PSL": return defaults.bool(forKey: "enablePSL")
+            case "LPL": return defaults.bool(forKey: "enableLPL")
+            case "BPL": return defaults.bool(forKey: "enableBPL")
+            case "BBL": return defaults.bool(forKey: "enableBBL")
+            case "WPL": return defaults.bool(forKey: "enableWPL")
+            case "WBBL": return defaults.bool(forKey: "enableWBBL")
+            case "MLC": return defaults.bool(forKey: "enableMLC")
+            case "SA20": return defaults.bool(forKey: "enableSA20")
+            case "ILT20": return defaults.bool(forKey: "enableILT20")
+            case "THM100": return defaults.bool(forKey: "enableTHM100")
+            case "THW100": return defaults.bool(forKey: "enableTHW100")
             case "NLL": return defaults.bool(forKey: "enableNLL")
             case "PLL": return defaults.bool(forKey: "enablePLL")
             case "LNCAAM": return defaults.bool(forKey: "enableLNCAAM")
@@ -185,6 +212,8 @@ enum FavoriteTeams {
             case "VNCAAF": return defaults.bool(forKey: "enableVNCAAF")
             case "OMIHC": return defaults.bool(forKey: "enableOMIHC")
             case "OWIHC": return defaults.bool(forKey: "enableOWIHC")
+            case "OMC": return defaults.bool(forKey: "enableOMC")
+            case "OWC": return defaults.bool(forKey: "enableOWC")
             case "NCAA M": return defaults.bool(forKey: "enableNCAAM")
             case "NCAA F": return defaults.bool(forKey: "enableNCAAF")
             case "FFWC": return defaults.bool(forKey: "enableFFWC")
