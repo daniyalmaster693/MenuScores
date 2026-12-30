@@ -67,13 +67,14 @@ struct CricketMenu: View {
                             pinnedByMenubar = true
                             pinnedByNotch = false
                         } label: {
-                            HStack {
-                                Image(systemName: "menubar.rectangle")
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: 20, height: 20)
+                            Label {
                                 Text("Pin Game to Menubar")
+                            } icon: {
+                                Image(systemName: "menubar.rectangle")
+                                    .font(.system(size: 18))
+                                    .frame(width: 20, height: 20)
                             }
+                            .labelStyle(.titleAndIcon)
                         }
 
                         if enableNotch {
@@ -94,13 +95,14 @@ struct CricketMenu: View {
                                     )
                                 }
                             } label: {
-                                HStack {
-                                    Image(systemName: "macbook")
-                                        .resizable()
-                                        .scaledToFit()
-                                        .frame(width: 20, height: 20)
+                                Label {
                                     Text("Pin Game to \(DeviceManager.shared.displayName)")
+                                } icon: {
+                                    Image(systemName: "macbook")
+                                        .font(.system(size: 18))
+                                        .frame(width: 20, height: 20)
                                 }
+                                .labelStyle(.titleAndIcon)
                             }
                         }
 
@@ -112,13 +114,14 @@ struct CricketMenu: View {
                             }
 
                         } label: {
-                            HStack {
-                                Image(systemName: "info.circle")
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: 20, height: 20)
+                            Label {
                                 Text("View Game Details")
+                            } icon: {
+                                Image(systemName: "info.circle")
+                                    .font(.system(size: 18))
+                                    .frame(width: 20, height: 20)
                             }
+                            .labelStyle(.titleAndIcon)
                         }
                     } label: {
                         HStack {
