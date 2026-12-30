@@ -597,10 +597,24 @@ enum Scoreboard {
             )!
         }
 
+        static let iwwc: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8584"
+            )!
+        }
+
         static let iccmt20: () -> URL = {
             URL(
                 string:
                 "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8604"
+            )!
+        }
+
+        static let iccwt20: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8634"
             )!
         }
 
@@ -615,20 +629,6 @@ enum Scoreboard {
             URL(
                 string:
                 "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=19430"
-            )!
-        }
-
-        static let iwwc: () -> URL = {
-            URL(
-                string:
-                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8584"
-            )!
-        }
-
-        static let iccwt20: () -> URL = {
-            URL(
-                string:
-                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8634"
             )!
         }
 

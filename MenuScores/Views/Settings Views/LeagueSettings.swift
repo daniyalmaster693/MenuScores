@@ -108,11 +108,11 @@ struct LeagueSettingsView: View {
     @AppStorage("enableOFC") private var enableOFC = false
 
     @AppStorage("enableICCMWC") private var enableICCMWC = false
+    @AppStorage("enableIWWC") private var enableIWWC = false
     @AppStorage("enableICCMT20") private var enableICCMT20 = false
+    @AppStorage("enableICCWT20") private var enableICCWT20 = false
     @AppStorage("enableICCT") private var enableICCT = false
     @AppStorage("enableICCTC") private var enableICCTC = false
-    @AppStorage("enableIWWC") private var enableIWWC = false
-    @AppStorage("enableICCWT20") private var enableICCWT20 = false
     @AppStorage("enableICCWC") private var enableICCWC = false
     @AppStorage("enableMAT20") private var enableMAT20 = false
     @AppStorage("enableWAC") private var enableWAC = false
@@ -235,11 +235,11 @@ struct LeagueSettingsView: View {
                                 enableAFC = false
                                 enableOFC = false
                                 enableICCMWC = false
+                                enableIWWC = false
                                 enableICCMT20 = false
+                                enableICCWT20 = false
                                 enableICCT = false
                                 enableICCTC = false
-                                enableIWWC = false
-                                enableICCWT20 = false
                                 enableICCWC = false
                                 enableMAT20 = false
                                 enableWAC = false
@@ -927,7 +927,15 @@ struct LeagueSettingsView: View {
                         HStack {
                             Image(systemName: "rosette")
                                 .foregroundColor(.primary)
-                            Text("ICC Cricket World Cup")
+                            Text("ICC Men's World Cup")
+                        }
+                    }
+
+                    Toggle(isOn: $enableIWWC) {
+                        HStack {
+                            Image(systemName: "rosette")
+                                .foregroundColor(.primary)
+                            Text("ICC Women's World Cup")
                         }
                     }
 
@@ -936,6 +944,14 @@ struct LeagueSettingsView: View {
                             Image(systemName: "rosette")
                                 .foregroundColor(.primary)
                             Text("ICC Men's T20 World Cup")
+                        }
+                    }
+
+                    Toggle(isOn: $enableICCWT20) {
+                        HStack {
+                            Image(systemName: "rosette")
+                                .foregroundColor(.primary)
+                            Text("ICC Women's T20 Cup")
                         }
                     }
 
@@ -952,22 +968,6 @@ struct LeagueSettingsView: View {
                             Image(systemName: "rosette")
                                 .foregroundColor(.primary)
                             Text("ICC World Test Championship")
-                        }
-                    }
-
-                    Toggle(isOn: $enableIWWC) {
-                        HStack {
-                            Image(systemName: "rosette")
-                                .foregroundColor(.primary)
-                            Text("ICC Women's World Cup")
-                        }
-                    }
-
-                    Toggle(isOn: $enableICCWT20) {
-                        HStack {
-                            Image(systemName: "rosette")
-                                .foregroundColor(.primary)
-                            Text("ICC Women's T20 Cup")
                         }
                     }
 

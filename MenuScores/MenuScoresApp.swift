@@ -121,11 +121,11 @@ struct MenuScoresApp: App {
     @AppStorage("enableOFC") private var enableOFC = false
 
     @AppStorage("enableICCMWC") private var enableICCMWC = false
+    @AppStorage("enableIWWC") private var enableIWWC = false
     @AppStorage("enableICCMT20") private var enableICCMT20 = false
+    @AppStorage("enableICCWT20") private var enableICCWT20 = false
     @AppStorage("enableICCT") private var enableICCT = false
     @AppStorage("enableICCTC") private var enableICCTC = false
-    @AppStorage("enableIWWC") private var enableIWWC = false
-    @AppStorage("enableICCWT20") private var enableICCWT20 = false
     @AppStorage("enableICCWC") private var enableICCWC = false
     @AppStorage("enableMAT20") private var enableMAT20 = false
     @AppStorage("enableWAC") private var enableWAC = false
@@ -255,11 +255,11 @@ struct MenuScoresApp: App {
     @StateObject private var ofcVM = GamesListView()
 
     @StateObject private var iccmwcVM = CricketListView()
+    @StateObject private var iwwcVM = CricketListView()
     @StateObject private var iccmt20VM = CricketListView()
+    @StateObject private var iccwt20VM = CricketListView()
     @StateObject private var icctVM = CricketListView()
     @StateObject private var icctcVM = CricketListView()
-    @StateObject private var iwwcVM = CricketListView()
-    @StateObject private var iccwt20VM = CricketListView()
     @StateObject private var iccwcVM = CricketListView()
     @StateObject private var mat20VM = CricketListView()
     @StateObject private var wacVM = CricketListView()
@@ -1596,10 +1596,26 @@ struct MenuScoresApp: App {
 
             if enableICCWC {
                 CricketMenu(
-                    title: "ICC Cricket World Cup",
+                    title: "ICC Men's World Cup",
                     viewModel: iccwcVM,
                     league: "ICCWC",
                     fetchURL: Scoreboard.Urls.iccwc,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableIWWC {
+                CricketMenu(
+                    title: "ICC Women's World Cup",
+                    viewModel: iwwcVM,
+                    league: "IWWC",
+                    fetchURL: Scoreboard.Urls.iwwc,
                     pinnedByNotch: $pinnedByNotch,
                     pinnedByMenubar: $pinnedByMenubar,
                     menubarTitle: $menubartitle,
@@ -1616,6 +1632,22 @@ struct MenuScoresApp: App {
                     viewModel: iccmt20VM,
                     league: "ICCMT20",
                     fetchURL: Scoreboard.Urls.iccmt20,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableICCWT20 {
+                CricketMenu(
+                    title: "ICC Women's T20 World Cup",
+                    viewModel: iccwt20VM,
+                    league: "ICCWT20",
+                    fetchURL: Scoreboard.Urls.iccwt20,
                     pinnedByNotch: $pinnedByNotch,
                     pinnedByMenubar: $pinnedByMenubar,
                     menubarTitle: $menubartitle,
@@ -1648,38 +1680,6 @@ struct MenuScoresApp: App {
                     viewModel: icctcVM,
                     league: "ICCTC",
                     fetchURL: Scoreboard.Urls.icctc,
-                    pinnedByNotch: $pinnedByNotch,
-                    pinnedByMenubar: $pinnedByMenubar,
-                    menubarTitle: $menubartitle,
-                    currentTitle: $currentTitle,
-                    currentGameID: $currentGameID,
-                    currentGameState: $currentGameState,
-                    previousGameState: $previousGameState
-                )
-            }
-
-            if enableIWWC {
-                CricketMenu(
-                    title: "ICC Women's World Cup",
-                    viewModel: iwwcVM,
-                    league: "IWWC",
-                    fetchURL: Scoreboard.Urls.iwwc,
-                    pinnedByNotch: $pinnedByNotch,
-                    pinnedByMenubar: $pinnedByMenubar,
-                    menubarTitle: $menubartitle,
-                    currentTitle: $currentTitle,
-                    currentGameID: $currentGameID,
-                    currentGameState: $currentGameState,
-                    previousGameState: $previousGameState
-                )
-            }
-
-            if enableICCWT20 {
-                CricketMenu(
-                    title: "ICC Women's T20 World Cup",
-                    viewModel: iccwt20VM,
-                    league: "ICCWT20",
-                    fetchURL: Scoreboard.Urls.iccwt20,
                     pinnedByNotch: $pinnedByNotch,
                     pinnedByMenubar: $pinnedByMenubar,
                     menubarTitle: $menubartitle,
