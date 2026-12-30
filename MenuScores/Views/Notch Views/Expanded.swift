@@ -1575,6 +1575,46 @@ struct Info: View {
                         }
                     }
 
+                    if cricketGame.fullStatus.type.state == "in" {
+                        VStack(alignment: .center) {
+                            if let text = cricketGame.notes?.last?.text {
+                                GeometryReader { geo in
+                                    HStack(alignment: .center, spacing: 10) {
+                                        Capsule()
+                                            .fill(capsuleColor)
+                                            .frame(width: 3, height: 16)
+
+                                        ZStack {
+                                            let font = NSFont.systemFont(ofSize: 14, weight: .medium)
+                                            let textWidth = (text as NSString).size(withAttributes: [.font: font]).width
+
+                                            if textWidth < geo.size.width {
+                                                Text(text)
+                                                    .font(.system(size: 14, weight: .medium))
+                                                    .fixedSize()
+                                            } else {
+                                                MarqueeText($playText,
+                                                            font: .system(size: 14, weight: .medium),
+                                                            nsFont: .body,
+                                                            textColor: .white,
+                                                            frameWidth: geo.size.width - 23)
+                                                    .fontWeight(.medium)
+                                                    .onAppear {
+                                                        playText = text
+                                                    }
+                                            }
+                                        }
+                                    }
+                                    .frame(minWidth: geo.size.width, alignment: .center)
+                                    .padding(.horizontal, 5)
+                                    .frame(height: 22)
+                                }
+                                .frame(height: 22)
+                            }
+                        }
+                        .padding(.top, 10)
+                    }
+
                     VStack(alignment: .center) {
                         if cricketGame.fullStatus.type.state == "pre", !cricketGame.description.isEmpty {
                             let headline = cricketGame.description
