@@ -178,7 +178,9 @@ struct CompactTrailing: View {
             if sport == "Cricket" {
                 HStack {
                     let homeScore = cricketGame.competitors[0].score ?? "0"
-                    let cricketHomeScore = homeScore.components(separatedBy: " ").first ?? homeScore
+                    let cricketHomeScore = homeScore.isEmpty
+                        ? "0"
+                        : homeScore.components(separatedBy: " ").first ?? "0"
 
                     Text("\(cricketHomeScore)")
                         .contentTransition(.numericText(countsDown: false))

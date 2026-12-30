@@ -1541,7 +1541,9 @@ struct Info: View {
                                 VStack(spacing: 4) {
                                     HStack(spacing: 4) {
                                         let awayScore = cricketGame.competitors[1].score ?? "0"
-                                        let cricketAwayScore = awayScore.components(separatedBy: " ").first ?? awayScore
+                                        let cricketAwayScore = awayScore.isEmpty
+                                            ? "0"
+                                            : awayScore.components(separatedBy: " ").first ?? "0"
 
                                         let logoURL = cricketGame.competitors[1].logo ?? "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-cricket.png&h=80&w=80&scale=crop&cquality=40"
 
@@ -1578,7 +1580,9 @@ struct Info: View {
 
                                     HStack(spacing: 4) {
                                         let homeScore = cricketGame.competitors[0].score ?? "0"
-                                        let cricketHomeScore = homeScore.components(separatedBy: " ").first ?? homeScore
+                                        let cricketHomeScore = homeScore.isEmpty
+                                            ? "0"
+                                            : homeScore.components(separatedBy: " ").first ?? "0"
 
                                         let logoURL = cricketGame.competitors[0].logo ?? "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-cricket.png&h=80&w=80&scale=crop&cquality=40"
 

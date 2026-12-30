@@ -213,7 +213,9 @@ struct CompactLeading: View {
         if let cricketGame = notchViewModel.cricketCompetition {
             if sport == "Cricket" {
                 let awayScore = cricketGame.competitors[1].score ?? "0"
-                let cricketAwayScore = awayScore.components(separatedBy: " ").first ?? awayScore
+                let cricketAwayScore = awayScore.isEmpty
+                    ? "0"
+                    : awayScore.components(separatedBy: " ").first ?? "0"
 
                 HStack {
                     AsyncImage(
