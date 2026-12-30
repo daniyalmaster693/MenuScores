@@ -1478,149 +1478,100 @@ struct Info: View {
         if let cricketGame = notchViewModel.cricketCompetition {
             if sport == "Cricket" {
                 VStack {
-                    HStack(spacing: 4) {
-                        VStack {
-                            HStack {
+                    HStack {
+                        HStack(spacing: 4) {
+                            VStack {
                                 HStack {
-                                    AsyncImage(
-                                        url: URL(
-                                            string:
-                                            "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-cricket.png&h=80&w=80&scale=crop&cquality=40"
-                                        )
-                                    ) { phase in
+                                    let logoURL = cricketGame.competitors[1].logo ?? "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-cricket.png&h=80&w=80&scale=crop&cquality=40"
+
+                                    AsyncImage(url: URL(string: logoURL)) { phase in
                                         if let image = phase.image {
                                             image
                                                 .resizable()
                                                 .interpolation(.high)
                                                 .scaledToFit()
                                                 .transition(.opacity)
-                                                .frame(width: 18, height: 18)
+                                                .frame(width: 32, height: 32)
                                         } else {
                                             Color.clear
                                                 .transition(.opacity)
-                                                .frame(width: 18, height: 18)
+                                                .frame(width: 32, height: 32)
                                         }
                                     }
-                                    .padding(.trailing, 3)
-                                    .padding(.leading, 10)
-                                }
+                                    .padding(.trailing, 5)
 
-                                HStack {
-                                    if cricketGame.fullStatus.type.state == "pre" {
-                                        Text("\(formattedCricketTime(from: cricketGame.date))")
-                                            .contentTransition(.numericText(countsDown: false))
-                                            .font(.system(size: 14, weight: .semibold))
-                                            .padding(.trailing, 15)
-                                    }
-
-                                    if cricketGame.fullStatus.type.state == "in" {
-                                        let periodText = cricketGame.fullStatus.period ?? 0
-                                        let clockText = cricketGame.fullStatus.displayClock ?? "-"
-
-                                        Text("I\(periodText) \(clockText)")
-                                            .contentTransition(.numericText(countsDown: false))
-                                            .font(.system(size: 14, weight: .semibold))
-                                            .padding(.trailing, 15)
-                                    }
-
-                                    if cricketGame.fullStatus.type.state == "post" {
-                                        HStack {
-                                            Text("\(cricketGame.fullStatus.summary ?? "")")
-                                                .lineLimit(1)
-                                                .font(.system(size: 14, weight: .semibold))
-                                                .padding(.trailing, 10)
-                                        }
-                                    }
-                                }
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-
-                            VStack(spacing: 5) {
-                                Divider()
-
-                                VStack(spacing: 4) {
-                                    HStack(spacing: 4) {
+                                    VStack {
                                         let awayScore = cricketGame.competitors[1].score ?? "0"
                                         let cricketAwayScore = awayScore.isEmpty
                                             ? "0"
                                             : awayScore.components(separatedBy: " ").first ?? "0"
 
-                                        let logoURL = cricketGame.competitors[1].logo ?? "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-cricket.png&h=80&w=80&scale=crop&cquality=40"
-
-                                        AsyncImage(url: URL(string: logoURL)) { phase in
-                                            if let image = phase.image {
-                                                image
-                                                    .resizable()
-                                                    .interpolation(.high)
-                                                    .scaledToFit()
-                                                    .transition(.opacity)
-                                                    .frame(width: 23, height: 23)
-                                            } else {
-                                                Color.clear
-                                                    .transition(.opacity)
-                                                    .frame(width: 23, height: 23)
-                                            }
-                                        }
-                                        .padding(.trailing, 5)
-
-                                        Text(cricketGame.competitors[1].displayName)
-                                            .font(.system(size: 14, weight: .medium))
-                                            .lineLimit(1)
-                                            .frame(maxWidth: 190, alignment: .leading)
-                                            .truncationMode(.tail)
-
-                                        Spacer()
-
-                                        Text(cricketAwayScore)
-                                            .frame(minWidth: 20)
-                                            .font(.system(size: 14, weight: .medium))
+                                        Text("\(cricketAwayScore)")
                                             .contentTransition(.numericText(countsDown: false))
-                                            .padding(.leading, 10)
-                                    }
+                                            .font(.system(size: 18, weight: .medium))
 
-                                    HStack(spacing: 4) {
+                                        Text("\(cricketGame.competitors[1].abbreviation)")
+                                            .font(.system(size: 12, weight: .medium))
+                                    }
+                                }
+                            }
+                        }
+
+                        HStack(spacing: 4) {
+                            if cricketGame.fullStatus.type.state == "post" {
+                                Text("Final")
+                                    .font(.system(size: 19, weight: .semibold))
+                            } else if cricketGame.fullStatus.type.state == "pre" {
+                                Text("\(formattedCricketTime(from: cricketGame.date))")
+                                    .font(.system(size: 19, weight: .semibold))
+                            } else {
+                                let periodText = cricketGame.fullStatus.period ?? 0
+                                let clockText = cricketGame.fullStatus.displayClock ?? "-"
+
+                                Text("I\(periodText) \(clockText)")
+                                    .contentTransition(.numericText(countsDown: false))
+                                    .font(.system(size: 19, weight: .semibold))
+                            }
+                        }
+                        .frame(maxWidth: 150)
+                        .padding(.horizontal, 35)
+
+                        HStack(spacing: 4) {
+                            VStack {
+                                HStack {
+                                    let logoURL = cricketGame.competitors[0].logo ?? "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-cricket.png&h=80&w=80&scale=crop&cquality=40"
+
+                                    AsyncImage(url: URL(string: logoURL)) { phase in
+                                        if let image = phase.image {
+                                            image
+                                                .resizable()
+                                                .interpolation(.high)
+                                                .scaledToFit()
+                                                .transition(.opacity)
+                                                .frame(width: 32, height: 32)
+                                        } else {
+                                            Color.clear
+                                                .transition(.opacity)
+                                                .frame(width: 32, height: 32)
+                                        }
+                                    }
+                                    .padding(.trailing, 5)
+
+                                    VStack {
                                         let homeScore = cricketGame.competitors[0].score ?? "0"
                                         let cricketHomeScore = homeScore.isEmpty
                                             ? "0"
                                             : homeScore.components(separatedBy: " ").first ?? "0"
 
-                                        let logoURL = cricketGame.competitors[0].logo ?? "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-cricket.png&h=80&w=80&scale=crop&cquality=40"
-
-                                        AsyncImage(url: URL(string: logoURL)) { phase in
-                                            if let image = phase.image {
-                                                image
-                                                    .resizable()
-                                                    .interpolation(.high)
-                                                    .scaledToFit()
-                                                    .transition(.opacity)
-                                                    .frame(width: 23, height: 23)
-                                            } else {
-                                                Color.clear
-                                                    .transition(.opacity)
-                                                    .frame(width: 23, height: 23)
-                                            }
-                                        }
-                                        .padding(.trailing, 5)
-
-                                        Text(cricketGame.competitors[0].displayName)
-                                            .font(.system(size: 14, weight: .medium))
-                                            .lineLimit(1)
-                                            .frame(maxWidth: 190, alignment: .leading)
-                                            .truncationMode(.tail)
-
-                                        Spacer()
-
-                                        Text(cricketHomeScore)
-                                            .frame(minWidth: 20)
-                                            .font(.system(size: 14, weight: .medium))
+                                        Text("\(cricketHomeScore)")
                                             .contentTransition(.numericText(countsDown: false))
-                                            .padding(.leading, 10)
+                                            .font(.system(size: 18, weight: .medium))
+
+                                        Text("\(cricketGame.competitors[0].abbreviation)")
+                                            .font(.system(size: 12, weight: .medium))
                                     }
                                 }
                             }
-                            .frame(maxHeight: 140)
-                            .padding(.top, 10)
-                            .padding(.bottom, 5)
                         }
                     }
                 }
