@@ -923,7 +923,7 @@ struct LeagueSettingsView: View {
                 }
 
                 Section("ICC Tournaments") {
-                    Toggle(isOn: $enableICCWC) {
+                    Toggle(isOn: $enableICCMWC) {
                         HStack {
                             Image(systemName: "rosette")
                                 .foregroundColor(.primary)
