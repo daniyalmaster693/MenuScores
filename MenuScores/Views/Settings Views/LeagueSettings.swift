@@ -67,9 +67,10 @@ struct LeagueSettingsView: View {
     @AppStorage("enablePSL") private var enablePSL = false
     @AppStorage("enableLPL") private var enableLPL = false
     @AppStorage("enableBPL") private var enableBPL = false
+    @AppStorage("enableCPL") private var enableCPL = false
     @AppStorage("enableWPL") private var enableWPL = false
-    @AppStorage("enableWBBL") private var enableWBBL = false
     @AppStorage("enableBBL") private var enableBBL = false
+    @AppStorage("enableWBBL") private var enableWBBL = false
     @AppStorage("enableMLC") private var enableMLC = false
     @AppStorage("enableTHM100") private var enableTHM100 = false
     @AppStorage("enableTHW100") private var enableTHW100 = false
@@ -184,6 +185,7 @@ struct LeagueSettingsView: View {
                                 enablePSL = false
                                 enableLPL = false
                                 enableBPL = false
+                                enableCPL = false
                                 enableWPL = false
                                 enableBBL = false
                                 enableWBBL = false
@@ -599,6 +601,15 @@ struct LeagueSettingsView: View {
                             Text("Bangladesh Premier League")
                         }
                     }
+
+                    Toggle(isOn: $enableCPL) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("Caribbean Premier League")
+                        }
+                    }
+
                     Toggle(isOn: $enableBBL) {
                         HStack {
                             Image(systemName: "cricket.ball.fill")

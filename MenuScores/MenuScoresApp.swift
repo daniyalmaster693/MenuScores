@@ -80,6 +80,7 @@ struct MenuScoresApp: App {
     @AppStorage("enablePSL") private var enablePSL = false
     @AppStorage("enableLPL") private var enableLPL = false
     @AppStorage("enableBPL") private var enableBPL = false
+    @AppStorage("enableCPL") private var enableCPL = false
     @AppStorage("enableWPL") private var enableWPL = false
     @AppStorage("enableBBL") private var enableBBL = false
     @AppStorage("enableWBBL") private var enableWBBL = false
@@ -197,6 +198,7 @@ struct MenuScoresApp: App {
     @StateObject private var pslVM = CricketListView()
     @StateObject private var lplVM = CricketListView()
     @StateObject private var bplVM = CricketListView()
+    @StateObject private var cplVM = CricketListView()
     @StateObject private var wplVM = CricketListView()
     @StateObject private var bblVM = CricketListView()
     @StateObject private var wbblVM = CricketListView()
@@ -990,6 +992,22 @@ struct MenuScoresApp: App {
                     viewModel: bplVM,
                     league: "BPL",
                     fetchURL: Scoreboard.Urls.bpl,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableCPL {
+                CricketMenu(
+                    title: "CPL",
+                    viewModel: cplVM,
+                    league: "CPL",
+                    fetchURL: Scoreboard.Urls.cpl,
                     pinnedByNotch: $pinnedByNotch,
                     pinnedByMenubar: $pinnedByMenubar,
                     menubarTitle: $menubartitle,
