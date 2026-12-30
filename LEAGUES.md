@@ -31,12 +31,13 @@ Don't see your favorite league? [Open a new issue](https://github.com/daniyalmas
 
 **Soccer**
 
+- MLS
 - Champions League
+- UEFA Nations League
 - Europa Champions League
 - Women's Champions League
-- MLS
-- National Women's Soccer League
 - Premier League
+- National Women's Soccer League
 - Women's Super League
 - La Liga
 - Bundesliga
@@ -72,6 +73,28 @@ Don't see your favorite league? [Open a new issue](https://github.com/daniyalmas
 
 - UFC
 
+**Cricket**
+
+- IPL
+- Women's Premier League
+- Pakistan Super League
+- Lanka Premier League
+- Bangladesh Premier League
+- Caribbean Premier League
+- Big Bash League
+- Women's Big Bash League
+- Major League Cricket
+- The Hundred Men's Competition
+- The Hundred Women's Competition
+- SA20
+- International League T20
+- Vitality Blast T20
+- Abu Dhabi T10
+- Global T20 Canada
+- Canada Super60
+- Men's Super Smash
+- Women's Super Smash
+
 **Lacrosse**
 
 - NLL
@@ -90,6 +113,8 @@ Don't see your favorite league? [Open a new issue](https://github.com/daniyalmas
 - Women's Olympic Ice Hockey
 - Men's Olympic Basketball
 - Women's Olympic Basketball
+- Men's Olympics Cricket
+- Women's Olympics Cricket
 
 **World Cup**
 
@@ -101,3 +126,15 @@ Don't see your favorite league? [Open a new issue](https://github.com/daniyalmas
 - FIFA World Cup African Qualifiers
 - FIFA World Cup Asian Qualifiers
 - FIFA World Cup Oceanian Qualifiers
+
+**ICC Tournaments**
+
+- ICC Men's World cup
+- ICC Women's World Cup
+- ICC Men's T20 World Cup
+- ICC Women's T20 World Cup
+- ICC Champions Trophy
+- ICC World Test Championship
+- ICC Women's Championship
+- Men's T20 Asia Cup
+- Women's Asia Cup
