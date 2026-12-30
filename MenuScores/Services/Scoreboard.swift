@@ -621,7 +621,7 @@ enum Scoreboard {
         static let iwwc: () -> URL = {
             URL(
                 string:
-                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=858	4"
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8584"
             )!
         }
 
