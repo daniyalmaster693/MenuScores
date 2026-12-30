@@ -324,6 +324,83 @@ enum Scoreboard {
             )!
         }
 
+        static let psl: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8679"
+            )!
+        }
+
+        static let lpl: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8205"
+            )!
+        }
+
+        static let bpl: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8653"
+            )!
+        }
+
+        static let bbl: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8044"
+            )!
+        }
+
+        static let wpl: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=21282"
+            )!
+        }
+
+        static let wbbl: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=21284"
+            )!
+        }
+
+        static let mlc: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=21266"
+            )!
+        }
+
+        static let sa20: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=21275"
+            )!
+        }
+
+        static let ilt20: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=20921"
+            )!
+        }
+
+        static let thm100: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=19601"
+            )!
+        }
+
+        static let thw100: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=21376"
+            )!
+        }
+
         static let nll: () -> URL = {
             URL(
                 string:
