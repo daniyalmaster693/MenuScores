@@ -77,6 +77,17 @@ struct MenuScoresApp: App {
     @AppStorage("enableUFC") private var enableUFC = false
 
     @AppStorage("enableIPL") private var enableIPL = false
+    @AppStorage("enablePSL") private var enablePSL = false
+    @AppStorage("enableLPL") private var enableLPL = false
+    @AppStorage("enableBPL") private var enableBPL = false
+    @AppStorage("enableBBL") private var enableBBL = false
+    @AppStorage("enableWPL") private var enableWPL = false
+    @AppStorage("enableWBBL") private var enableWBBL = false
+    @AppStorage("enableMLC") private var enableMLC = false
+    @AppStorage("enableSA20") private var enableSA20 = false
+    @AppStorage("enableILT20") private var enableILT20 = false
+    @AppStorage("enableTHM100") private var enableTHM100 = false
+    @AppStorage("enableTHW100") private var enableTHW100 = false
 
     @AppStorage("enableNLL") private var enableNLL = false
     @AppStorage("enablePLL") private var enablePLL = false
@@ -183,6 +194,17 @@ struct MenuScoresApp: App {
     @StateObject private var ufcVM = FightingListView()
 
     @StateObject private var iplVM = CricketListView()
+    @StateObject private var pslVM = CricketListView()
+    @StateObject private var lplVM = CricketListView()
+    @StateObject private var bplVM = CricketListView()
+    @StateObject private var bblVM = CricketListView()
+    @StateObject private var wplVM = CricketListView()
+    @StateObject private var wbblVM = CricketListView()
+    @StateObject private var mlcVM = CricketListView()
+    @StateObject private var sa20VM = CricketListView()
+    @StateObject private var ilt20VM = CricketListView()
+    @StateObject private var thm100VM = CricketListView()
+    @StateObject private var thw100VM = CricketListView()
 
     @StateObject private var nllVM = GamesListView()
     @StateObject private var pllVM = GamesListView()
@@ -920,6 +942,182 @@ struct MenuScoresApp: App {
                     viewModel: iplVM,
                     league: "IPL",
                     fetchURL: Scoreboard.Urls.ipl,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enablePSL {
+                CricketMenu(
+                    title: "PSL",
+                    viewModel: pslVM,
+                    league: "PSL",
+                    fetchURL: Scoreboard.Urls.psl,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableLPL {
+                CricketMenu(
+                    title: "LPL",
+                    viewModel: lplVM,
+                    league: "LPL",
+                    fetchURL: Scoreboard.Urls.lpl,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableBPL {
+                CricketMenu(
+                    title: "BPL",
+                    viewModel: bplVM,
+                    league: "BPL",
+                    fetchURL: Scoreboard.Urls.bpl,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableBBL {
+                CricketMenu(
+                    title: "BBL",
+                    viewModel: bblVM,
+                    league: "BBL",
+                    fetchURL: Scoreboard.Urls.bbl,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableWPL {
+                CricketMenu(
+                    title: "WPL",
+                    viewModel: wplVM,
+                    league: "WPL",
+                    fetchURL: Scoreboard.Urls.wpl,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableWBBL {
+                CricketMenu(
+                    title: "WBBL",
+                    viewModel: wbblVM,
+                    league: "WBBL",
+                    fetchURL: Scoreboard.Urls.wbbl,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableMLC {
+                CricketMenu(
+                    title: "MLC",
+                    viewModel: mlcVM,
+                    league: "MLC",
+                    fetchURL: Scoreboard.Urls.mlc,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableSA20 {
+                CricketMenu(
+                    title: "SA20",
+                    viewModel: sa20VM,
+                    league: "SA20",
+                    fetchURL: Scoreboard.Urls.sa20,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableILT20 {
+                CricketMenu(
+                    title: "ILT20",
+                    viewModel: ilt20VM,
+                    league: "ILT20",
+                    fetchURL: Scoreboard.Urls.ilt20,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableTHM100 {
+                CricketMenu(
+                    title: "The Hundred Men",
+                    viewModel: thm100VM,
+                    league: "THM100",
+                    fetchURL: Scoreboard.Urls.thm100,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableTHW100 {
+                CricketMenu(
+                    title: "The Hundred Women",
+                    viewModel: thw100VM,
+                    league: "THW100",
+                    fetchURL: Scoreboard.Urls.thw100,
                     pinnedByNotch: $pinnedByNotch,
                     pinnedByMenubar: $pinnedByMenubar,
                     menubarTitle: $menubartitle,
