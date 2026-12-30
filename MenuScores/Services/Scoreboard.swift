@@ -394,6 +394,20 @@ enum Scoreboard {
             )!
         }
 
+        static let omc: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=1481568"
+            )!
+        }
+
+        static let owc: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=1481569"
+            )!
+        }
+
         static let ffwc: () -> URL = {
             URL(
                 string:

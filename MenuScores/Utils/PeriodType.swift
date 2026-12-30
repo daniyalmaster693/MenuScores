@@ -103,6 +103,10 @@ func periodPrefix(for league: String) -> String {
         return "Q"
     case "OWB":
         return "Q"
+    case "OMC":
+        return "I"
+    case "OWC":
+        return "I"
     case "FFWC":
         return ""
     case "FFWWC":

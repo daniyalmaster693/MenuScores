@@ -77,6 +77,8 @@ struct LeagueSettingsView: View {
     @AppStorage("enableOWIHC") private var enableOWIHC = false
     @AppStorage("enableOMB") private var enableOMB = false
     @AppStorage("enableOWB") private var enableOWB = false
+    @AppStorage("enableOMC") private var enableOMC = false
+    @AppStorage("enableOWC") private var enableOWC = false
 
     @AppStorage("enableFFWC") private var enableFFWC = false
     @AppStorage("enableFFWWC") private var enableFFWWC = false
@@ -635,6 +637,22 @@ struct LeagueSettingsView: View {
                             Image(systemName: "medal")
                                 .foregroundColor(.primary)
                             Text("Women's Olympic Basketball")
+                        }
+                    }
+
+                    Toggle(isOn: $enableOMC) {
+                        HStack {
+                            Image(systemName: "medal")
+                                .foregroundColor(.primary)
+                            Text("Men's Olympic Cricket")
+                        }
+                    }
+
+                    Toggle(isOn: $enableOWC) {
+                        HStack {
+                            Image(systemName: "medal")
+                                .foregroundColor(.primary)
+                            Text("Women's Olympic Cricket")
                         }
                     }
                 }

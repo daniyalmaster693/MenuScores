@@ -90,6 +90,8 @@ struct MenuScoresApp: App {
     @AppStorage("enableOWIHC") private var enableOWIHC = false
     @AppStorage("enableOMB") private var enableOMB = false
     @AppStorage("enableOWB") private var enableOWB = false
+    @AppStorage("enableOMC") private var enableOMC = false
+    @AppStorage("enableOWC") private var enableOWC = false
 
     @AppStorage("enableFFWC") private var enableFFWC = false
     @AppStorage("enableFFWWC") private var enableFFWWC = false
@@ -194,6 +196,8 @@ struct MenuScoresApp: App {
     @StateObject private var owihcVM = GamesListView()
     @StateObject private var ombVM = GamesListView()
     @StateObject private var owbVM = GamesListView()
+    @StateObject private var omcVM = CricketListView()
+    @StateObject private var owcVM = CricketListView()
 
     @StateObject private var ffwcVM = GamesListView()
     @StateObject private var ffwwcVM = GamesListView()
@@ -1076,6 +1080,38 @@ struct MenuScoresApp: App {
                     viewModel: owbVM,
                     league: "OWB",
                     fetchURL: Scoreboard.Urls.owb,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableOMC {
+                CricketMenu(
+                    title: "Men's Olympic Cricket",
+                    viewModel: omcVM,
+                    league: "OMC",
+                    fetchURL: Scoreboard.Urls.omc,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableOWC {
+                CricketMenu(
+                    title: "Women's Olympic Cricket",
+                    viewModel: owcVM,
+                    league: "OWC",
+                    fetchURL: Scoreboard.Urls.owc,
                     pinnedByNotch: $pinnedByNotch,
                     pinnedByMenubar: $pinnedByMenubar,
                     menubarTitle: $menubartitle,
