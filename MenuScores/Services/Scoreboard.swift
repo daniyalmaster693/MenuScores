@@ -324,6 +324,13 @@ enum Scoreboard {
             )!
         }
 
+        static let wpl: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=21282"
+            )!
+        }
+
         static let psl: () -> URL = {
             URL(
                 string:
@@ -349,13 +356,6 @@ enum Scoreboard {
             URL(
                 string:
                 "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8623"
-            )!
-        }
-
-        static let wpl: () -> URL = {
-            URL(
-                string:
-                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=21282"
             )!
         }
 
