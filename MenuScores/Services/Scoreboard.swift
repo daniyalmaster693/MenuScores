@@ -589,5 +589,68 @@ enum Scoreboard {
                 "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.worldq.ofc/scoreboard"
             )!
         }
+
+        static let iccmwc: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8039"
+            )!
+        }
+
+        static let iccmt20: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8604"
+            )!
+        }
+
+        static let icct: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8037"
+            )!
+        }
+
+        static let icctc: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=19430"
+            )!
+        }
+
+        static let iwwc: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=858	4"
+            )!
+        }
+
+        static let iccwt20: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8634"
+            )!
+        }
+
+        static let iccwc: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8674"
+            )!
+        }
+
+        static let mat20: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=20956"
+            )!
+        }
+
+        static let wac: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8659"
+            )!
+        }
     }
 }

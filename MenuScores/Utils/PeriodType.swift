@@ -159,6 +159,24 @@ func periodPrefix(for league: String) -> String {
         return ""
     case "OFC":
         return ""
+    case "ICCMWC":
+        return "I"
+    case "ICCMT20":
+        return "I"
+    case "ICCT":
+        return "I"
+    case "ICCTC":
+        return "I"
+    case "IWWC":
+        return "I"
+    case "ICCWT20":
+        return "I"
+    case "ICCWC":
+        return "I"
+    case "MAT20":
+        return "I"
+    case "WAC":
+        return "I"
     default:
         return ""
     }

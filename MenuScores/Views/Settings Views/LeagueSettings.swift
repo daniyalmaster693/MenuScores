@@ -107,6 +107,16 @@ struct LeagueSettingsView: View {
     @AppStorage("enableAFC") private var enableAFC = false
     @AppStorage("enableOFC") private var enableOFC = false
 
+    @AppStorage("enableICCMWC") private var enableICCMWC = false
+    @AppStorage("enableICCMT20") private var enableICCMT20 = false
+    @AppStorage("enableICCT") private var enableICCT = false
+    @AppStorage("enableICCTC") private var enableICCTC = false
+    @AppStorage("enableIWWC") private var enableIWWC = false
+    @AppStorage("enableICCWT20") private var enableICCWT20 = false
+    @AppStorage("enableICCWC") private var enableICCWC = false
+    @AppStorage("enableMAT20") private var enableMAT20 = false
+    @AppStorage("enableWAC") private var enableWAC = false
+
     // League Settings View
 
     var body: some View {
@@ -224,6 +234,15 @@ struct LeagueSettingsView: View {
                                 enableCAF = false
                                 enableAFC = false
                                 enableOFC = false
+                                enableICCMWC = false
+                                enableICCMT20 = false
+                                enableICCT = false
+                                enableICCTC = false
+                                enableIWWC = false
+                                enableICCWT20 = false
+                                enableICCWC = false
+                                enableMAT20 = false
+                                enableWAC = false
                             }) {
                                 HStack {
                                     Image(systemName: "xmark.circle")
@@ -899,6 +918,80 @@ struct LeagueSettingsView: View {
                             Image(systemName: "trophy")
                                 .foregroundColor(.primary)
                             Text("FIFA World Cup Oceanian Qualifiers")
+                        }
+                    }
+                }
+
+                Section("ICC Tournaments") {
+                    Toggle(isOn: $enableICCWC) {
+                        HStack {
+                            Image(systemName: "rosette")
+                                .foregroundColor(.primary)
+                            Text("ICC Cricket World Cup")
+                        }
+                    }
+
+                    Toggle(isOn: $enableICCMT20) {
+                        HStack {
+                            Image(systemName: "rosette")
+                                .foregroundColor(.primary)
+                            Text("ICC Men's T20 World Cup")
+                        }
+                    }
+
+                    Toggle(isOn: $enableICCT) {
+                        HStack {
+                            Image(systemName: "rosette")
+                                .foregroundColor(.primary)
+                            Text("ICC Champions Trophy")
+                        }
+                    }
+
+                    Toggle(isOn: $enableICCTC) {
+                        HStack {
+                            Image(systemName: "rosette")
+                                .foregroundColor(.primary)
+                            Text("ICC World Test Championship")
+                        }
+                    }
+
+                    Toggle(isOn: $enableIWWC) {
+                        HStack {
+                            Image(systemName: "rosette")
+                                .foregroundColor(.primary)
+                            Text("ICC Women's World Cup")
+                        }
+                    }
+
+                    Toggle(isOn: $enableICCWT20) {
+                        HStack {
+                            Image(systemName: "rosette")
+                                .foregroundColor(.primary)
+                            Text("ICC Women's T20 Cup")
+                        }
+                    }
+
+                    Toggle(isOn: $enableICCWC) {
+                        HStack {
+                            Image(systemName: "rosette")
+                                .foregroundColor(.primary)
+                            Text("ICC Women's Championship")
+                        }
+                    }
+
+                    Toggle(isOn: $enableMAT20) {
+                        HStack {
+                            Image(systemName: "rosette")
+                                .foregroundColor(.primary)
+                            Text("Men's T20 Asia Cup")
+                        }
+                    }
+
+                    Toggle(isOn: $enableWAC) {
+                        HStack {
+                            Image(systemName: "rosette")
+                                .foregroundColor(.primary)
+                            Text("Women's Asia Cup")
                         }
                     }
                 }
