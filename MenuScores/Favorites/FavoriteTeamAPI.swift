@@ -65,7 +65,7 @@ enum FavoriteTeams {
 
         "IPL": LeagueInfo(sport: "cricket", league: "8048", displayName: "IPL"),
         "PSL": LeagueInfo(sport: "cricket", league: "8679", displayName: "PSL"),
-        "LPL": LeagueInfo(sport: "cricket", league: "8205", displayName: "LPL"),
+        "LPL": LeagueInfo(sport: "cricket", league: "19572", displayName: "LPL"),
         "BPL": LeagueInfo(sport: "cricket", league: "8653", displayName: "BPL"),
         "BBL": LeagueInfo(sport: "cricket", league: "8044", displayName: "BBL"),
         "WPL": LeagueInfo(sport: "cricket", league: "21282", displayName: "WPL"),

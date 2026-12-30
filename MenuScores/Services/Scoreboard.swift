@@ -334,7 +334,7 @@ enum Scoreboard {
         static let lpl: () -> URL = {
             URL(
                 string:
-                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8205"
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=19572"
             )!
         }
 
