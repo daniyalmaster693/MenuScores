@@ -124,7 +124,9 @@ struct CricketMenu: View {
                             .labelStyle(.titleAndIcon)
                         }
                     } label: {
-                        HStack {
+                        Label {
+                            Text(displayCricketText(for: cricketGame))
+                        } icon: {
                             AsyncImage(
                                 url: URL(
                                     string: cricketGame.competitors[1].logo ??
@@ -136,9 +138,8 @@ struct CricketMenu: View {
                                 ProgressView()
                             }
                             .frame(width: 40, height: 40)
-
-                            Text(displayCricketText(for: cricketGame))
                         }
+                        .labelStyle(.titleAndIcon)
                     }
                 }
             }
