@@ -64,6 +64,17 @@ struct LeagueSettingsView: View {
     @AppStorage("enableUFC") private var enableUFC = false
 
     @AppStorage("enableIPL") private var enableIPL = false
+    @AppStorage("enablePSL") private var enablePSL = false
+    @AppStorage("enableLPL") private var enableLPL = false
+    @AppStorage("enableBPL") private var enableBPL = false
+    @AppStorage("enableBBL") private var enableBBL = false
+    @AppStorage("enableWPL") private var enableWPL = false
+    @AppStorage("enableWBBL") private var enableWBBL = false
+    @AppStorage("enableMLC") private var enableMLC = false
+    @AppStorage("enableSA20") private var enableSA20 = false
+    @AppStorage("enableILT20") private var enableILT20 = false
+    @AppStorage("enableTHM100") private var enableTHM100 = false
+    @AppStorage("enableTHW100") private var enableTHW100 = false
 
     @AppStorage("enableNLL") private var enableNLL = false
     @AppStorage("enablePLL") private var enablePLL = false
@@ -170,6 +181,17 @@ struct LeagueSettingsView: View {
                                 enableWTA = false
                                 enableUFC = false
                                 enableIPL = false
+                                enablePSL = false
+                                enableLPL = false
+                                enableBPL = false
+                                enableBBL = false
+                                enableWPL = false
+                                enableWBBL = false
+                                enableMLC = false
+                                enableSA20 = false
+                                enableILT20 = false
+                                enableTHM100 = false
+                                enableTHW100 = false
                                 enableNLL = false
                                 enablePLL = false
                                 enableLNCAAM = false
@@ -551,6 +573,93 @@ struct LeagueSettingsView: View {
                             Image(systemName: "cricket.ball.fill")
                                 .foregroundColor(.primary)
                             Text("IPL")
+                        }
+                    }
+
+                    Toggle(isOn: $enablePSL) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("PSL")
+                        }
+                    }
+
+                    Toggle(isOn: $enableLPL) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("LPL")
+                        }
+                    }
+
+                    Toggle(isOn: $enableBPL) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("BPL")
+                        }
+                    }
+                    Toggle(isOn: $enableBBL) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("BBL")
+                        }
+                    }
+
+                    Toggle(isOn: $enableWPL) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("WPL")
+                        }
+                    }
+
+                    Toggle(isOn: $enableWBBL) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("WBBL")
+                        }
+                    }
+
+                    Toggle(isOn: $enableMLC) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("MLC")
+                        }
+                    }
+
+                    Toggle(isOn: $enableSA20) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("SA20")
+                        }
+                    }
+
+                    Toggle(isOn: $enableILT20) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("ILT20")
+                        }
+                    }
+
+                    Toggle(isOn: $enableTHM100) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("The Hundred Men")
+                        }
+                    }
+
+                    Toggle(isOn: $enableTHW100) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("The Hundred Women")
                         }
                     }
                 }
