@@ -580,7 +580,7 @@ struct LeagueSettingsView: View {
                         HStack {
                             Image(systemName: "cricket.ball.fill")
                                 .foregroundColor(.primary)
-                            Text("PSL")
+                            Text("Pakistan Super League")
                         }
                     }
 
@@ -588,7 +588,7 @@ struct LeagueSettingsView: View {
                         HStack {
                             Image(systemName: "cricket.ball.fill")
                                 .foregroundColor(.primary)
-                            Text("LPL")
+                            Text("Lanka Premier League")
                         }
                     }
 
@@ -596,14 +596,14 @@ struct LeagueSettingsView: View {
                         HStack {
                             Image(systemName: "cricket.ball.fill")
                                 .foregroundColor(.primary)
-                            Text("BPL")
+                            Text("Bangladesh Premier League")
                         }
                     }
                     Toggle(isOn: $enableBBL) {
                         HStack {
                             Image(systemName: "cricket.ball.fill")
                                 .foregroundColor(.primary)
-                            Text("BBL")
+                            Text("Big Bash League")
                         }
                     }
 
@@ -611,7 +611,7 @@ struct LeagueSettingsView: View {
                         HStack {
                             Image(systemName: "cricket.ball.fill")
                                 .foregroundColor(.primary)
-                            Text("WPL")
+                            Text("Women's Premier League")
                         }
                     }
 
@@ -619,7 +619,7 @@ struct LeagueSettingsView: View {
                         HStack {
                             Image(systemName: "cricket.ball.fill")
                                 .foregroundColor(.primary)
-                            Text("WBBL")
+                            Text("Women's Big Bash League")
                         }
                     }
 
@@ -627,7 +627,7 @@ struct LeagueSettingsView: View {
                         HStack {
                             Image(systemName: "cricket.ball.fill")
                                 .foregroundColor(.primary)
-                            Text("MLC")
+                            Text("Major League Cricket")
                         }
                     }
 
@@ -643,7 +643,7 @@ struct LeagueSettingsView: View {
                         HStack {
                             Image(systemName: "cricket.ball.fill")
                                 .foregroundColor(.primary)
-                            Text("ILT20")
+                            Text("International League T20")
                         }
                     }
 
@@ -651,7 +651,7 @@ struct LeagueSettingsView: View {
                         HStack {
                             Image(systemName: "cricket.ball.fill")
                                 .foregroundColor(.primary)
-                            Text("The Hundred Men")
+                            Text("The Hundred Men's Competition")
                         }
                     }
 
@@ -659,7 +659,7 @@ struct LeagueSettingsView: View {
                         HStack {
                             Image(systemName: "cricket.ball.fill")
                                 .foregroundColor(.primary)
-                            Text("The Hundred Women")
+                            Text("The Hundred Women's Competition")
                         }
                     }
                 }
