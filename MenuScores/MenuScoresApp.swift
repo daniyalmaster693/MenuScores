@@ -77,11 +77,11 @@ struct MenuScoresApp: App {
     @AppStorage("enableUFC") private var enableUFC = false
 
     @AppStorage("enableIPL") private var enableIPL = false
+    @AppStorage("enableWPL") private var enableWPL = false
     @AppStorage("enablePSL") private var enablePSL = false
     @AppStorage("enableLPL") private var enableLPL = false
     @AppStorage("enableBPL") private var enableBPL = false
     @AppStorage("enableCPL") private var enableCPL = false
-    @AppStorage("enableWPL") private var enableWPL = false
     @AppStorage("enableBBL") private var enableBBL = false
     @AppStorage("enableWBBL") private var enableWBBL = false
     @AppStorage("enableMLC") private var enableMLC = false
@@ -89,6 +89,12 @@ struct MenuScoresApp: App {
     @AppStorage("enableTHW100") private var enableTHW100 = false
     @AppStorage("enableSA20") private var enableSA20 = false
     @AppStorage("enableILT20") private var enableILT20 = false
+    @AppStorage("enableVB20") private var enableVB20 = false
+    @AppStorage("enableABT10") private var enableABT10 = false
+    @AppStorage("enableGLCT20") private var enableGLCT20 = false
+    @AppStorage("enableCS60") private var enableCS60 = false
+    @AppStorage("enableMSS") private var enableMSS = false
+    @AppStorage("enableWSS") private var enableWSS = false
 
     @AppStorage("enableNLL") private var enableNLL = false
     @AppStorage("enablePLL") private var enablePLL = false
@@ -195,11 +201,11 @@ struct MenuScoresApp: App {
     @StateObject private var ufcVM = FightingListView()
 
     @StateObject private var iplVM = CricketListView()
+    @StateObject private var wplVM = CricketListView()
     @StateObject private var pslVM = CricketListView()
     @StateObject private var lplVM = CricketListView()
     @StateObject private var bplVM = CricketListView()
     @StateObject private var cplVM = CricketListView()
-    @StateObject private var wplVM = CricketListView()
     @StateObject private var bblVM = CricketListView()
     @StateObject private var wbblVM = CricketListView()
     @StateObject private var mlcVM = CricketListView()
@@ -207,6 +213,12 @@ struct MenuScoresApp: App {
     @StateObject private var thw100VM = CricketListView()
     @StateObject private var sa20VM = CricketListView()
     @StateObject private var ilt20VM = CricketListView()
+    @StateObject private var vb20VM = CricketListView()
+    @StateObject private var abt10VM = CricketListView()
+    @StateObject private var glct20VM = CricketListView()
+    @StateObject private var cs60VM = CricketListView()
+    @StateObject private var mssVM = CricketListView()
+    @StateObject private var wssVM = CricketListView()
 
     @StateObject private var nllVM = GamesListView()
     @StateObject private var pllVM = GamesListView()
@@ -954,6 +966,22 @@ struct MenuScoresApp: App {
                 )
             }
 
+            if enableWPL {
+                CricketMenu(
+                    title: "WPL",
+                    viewModel: wplVM,
+                    league: "WPL",
+                    fetchURL: Scoreboard.Urls.wpl,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
             if enablePSL {
                 CricketMenu(
                     title: "PSL",
@@ -1008,22 +1036,6 @@ struct MenuScoresApp: App {
                     viewModel: cplVM,
                     league: "CPL",
                     fetchURL: Scoreboard.Urls.cpl,
-                    pinnedByNotch: $pinnedByNotch,
-                    pinnedByMenubar: $pinnedByMenubar,
-                    menubarTitle: $menubartitle,
-                    currentTitle: $currentTitle,
-                    currentGameID: $currentGameID,
-                    currentGameState: $currentGameState,
-                    previousGameState: $previousGameState
-                )
-            }
-
-            if enableWPL {
-                CricketMenu(
-                    title: "WPL",
-                    viewModel: wplVM,
-                    league: "WPL",
-                    fetchURL: Scoreboard.Urls.wpl,
                     pinnedByNotch: $pinnedByNotch,
                     pinnedByMenubar: $pinnedByMenubar,
                     menubarTitle: $menubartitle,
@@ -1136,6 +1148,102 @@ struct MenuScoresApp: App {
                     viewModel: ilt20VM,
                     league: "ILT20",
                     fetchURL: Scoreboard.Urls.ilt20,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableVB20 {
+                CricketMenu(
+                    title: "Vitality Blast T20",
+                    viewModel: vb20VM,
+                    league: "VB20",
+                    fetchURL: Scoreboard.Urls.vb20,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableABT10 {
+                CricketMenu(
+                    title: "Abu Dhabi T10",
+                    viewModel: abt10VM,
+                    league: "ABT10",
+                    fetchURL: Scoreboard.Urls.abt10,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableGLCT20 {
+                CricketMenu(
+                    title: "Global T20 Canada",
+                    viewModel: glct20VM,
+                    league: "GLCT20",
+                    fetchURL: Scoreboard.Urls.glct20,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableCS60 {
+                CricketMenu(
+                    title: "Canada Super60",
+                    viewModel: cs60VM,
+                    league: "CS60",
+                    fetchURL: Scoreboard.Urls.cs60,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableMSS {
+                CricketMenu(
+                    title: "Men's Super Smash",
+                    viewModel: mssVM,
+                    league: "MSS",
+                    fetchURL: Scoreboard.Urls.mss,
+                    pinnedByNotch: $pinnedByNotch,
+                    pinnedByMenubar: $pinnedByMenubar,
+                    menubarTitle: $menubartitle,
+                    currentTitle: $currentTitle,
+                    currentGameID: $currentGameID,
+                    currentGameState: $currentGameState,
+                    previousGameState: $previousGameState
+                )
+            }
+
+            if enableWSS {
+                CricketMenu(
+                    title: "Women's Super Smash",
+                    viewModel: wssVM,
+                    league: "WSS",
+                    fetchURL: Scoreboard.Urls.wss,
                     pinnedByNotch: $pinnedByNotch,
                     pinnedByMenubar: $pinnedByMenubar,
                     menubarTitle: $menubartitle,
@@ -1511,10 +1619,10 @@ struct MenuScoresApp: App {
                         bra2: bra2VM,
                         ksa: ksaVM,
                         ipl: iplVM,
+                        wpl: wplVM,
                         psl: pslVM,
                         lpl: lplVM,
                         bpl: bplVM,
-                        wpl: wplVM,
                         bbl: bblVM,
                         wbbl: wbblVM,
                         mlc: mlcVM,

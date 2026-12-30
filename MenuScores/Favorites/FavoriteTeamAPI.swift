@@ -64,17 +64,17 @@ enum FavoriteTeams {
         "LPGA": LeagueInfo(sport: "golf", league: "lpga", displayName: "LPGA"),
 
         "IPL": LeagueInfo(sport: "cricket", league: "8048", displayName: "IPL"),
+        "WPL": LeagueInfo(sport: "cricket", league: "21282", displayName: "WPL"),
         "PSL": LeagueInfo(sport: "cricket", league: "8679", displayName: "PSL"),
         "LPL": LeagueInfo(sport: "cricket", league: "19572", displayName: "LPL"),
         "BPL": LeagueInfo(sport: "cricket", league: "8653", displayName: "BPL"),
         "BBL": LeagueInfo(sport: "cricket", league: "8044", displayName: "BBL"),
-        "WPL": LeagueInfo(sport: "cricket", league: "21282", displayName: "WPL"),
         "WBBL": LeagueInfo(sport: "cricket", league: "21284", displayName: "WBBL"),
         "MLC": LeagueInfo(sport: "cricket", league: "21266", displayName: "MLC"),
-        "SA20": LeagueInfo(sport: "cricket", league: "21275", displayName: "SA20"),
-        "ILT20": LeagueInfo(sport: "cricket", league: "20921", displayName: "ILT20"),
         "THM100": LeagueInfo(sport: "cricket", league: "19601", displayName: "The Hundred Men's"),
         "THW100": LeagueInfo(sport: "cricket", league: "21376", displayName: "The Hundred Women's"),
+        "SA20": LeagueInfo(sport: "cricket", league: "21275", displayName: "SA20"),
+        "ILT20": LeagueInfo(sport: "cricket", league: "20921", displayName: "ILT20"),
 
         "NLL": LeagueInfo(sport: "lacrosse", league: "nll", displayName: "NLL"),
         "PLL": LeagueInfo(sport: "lacrosse", league: "pll", displayName: "PLL"),
@@ -193,11 +193,11 @@ enum FavoriteTeams {
             case "BRA2": return defaults.bool(forKey: "enableBRA2")
             case "KSA": return defaults.bool(forKey: "enableKSA")
             case "IPL": return defaults.bool(forKey: "enableIPL")
+            case "WPL": return defaults.bool(forKey: "enableWPL")
             case "PSL": return defaults.bool(forKey: "enablePSL")
             case "LPL": return defaults.bool(forKey: "enableLPL")
             case "BPL": return defaults.bool(forKey: "enableBPL")
             case "BBL": return defaults.bool(forKey: "enableBBL")
-            case "WPL": return defaults.bool(forKey: "enableWPL")
             case "WBBL": return defaults.bool(forKey: "enableWBBL")
             case "MLC": return defaults.bool(forKey: "enableMLC")
             case "SA20": return defaults.bool(forKey: "enableSA20")

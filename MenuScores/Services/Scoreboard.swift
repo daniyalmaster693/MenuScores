@@ -408,6 +408,48 @@ enum Scoreboard {
             )!
         }
 
+        static let vb20: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8053"
+            )!
+        }
+
+        static let abt10: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=18522"
+            )!
+        }
+
+        static let glct20: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=18746"
+            )!
+        }
+
+        static let cs60: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=24139"
+            )!
+        }
+
+        static let mss: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8654"
+            )!
+        }
+
+        static let wss: () -> URL = {
+            URL(
+                string:
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=8199"
+            )!
+        }
+
         static let nll: () -> URL = {
             URL(
                 string:

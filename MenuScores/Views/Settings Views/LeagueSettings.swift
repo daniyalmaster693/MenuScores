@@ -76,6 +76,12 @@ struct LeagueSettingsView: View {
     @AppStorage("enableTHW100") private var enableTHW100 = false
     @AppStorage("enableSA20") private var enableSA20 = false
     @AppStorage("enableILT20") private var enableILT20 = false
+    @AppStorage("enableVB20") private var enableVB20 = false
+    @AppStorage("enableABT10") private var enableABT10 = false
+    @AppStorage("enableGLCT20") private var enableGLCT20 = false
+    @AppStorage("enableCS60") private var enableCS60 = false
+    @AppStorage("enableMSS") private var enableMSS = false
+    @AppStorage("enableWSS") private var enableWSS = false
 
     @AppStorage("enableNLL") private var enableNLL = false
     @AppStorage("enablePLL") private var enablePLL = false
@@ -194,6 +200,12 @@ struct LeagueSettingsView: View {
                                 enableTHW100 = false
                                 enableSA20 = false
                                 enableILT20 = false
+                                enableVB20 = false
+                                enableABT10 = false
+                                enableGLCT20 = false
+                                enableCS60 = false
+                                enableMSS = false
+                                enableWSS = false
                                 enableNLL = false
                                 enablePLL = false
                                 enableLNCAAM = false
@@ -578,6 +590,14 @@ struct LeagueSettingsView: View {
                         }
                     }
 
+                    Toggle(isOn: $enableWPL) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("Women's Premier League")
+                        }
+                    }
+
                     Toggle(isOn: $enablePSL) {
                         HStack {
                             Image(systemName: "cricket.ball.fill")
@@ -618,14 +638,6 @@ struct LeagueSettingsView: View {
                         }
                     }
 
-                    Toggle(isOn: $enableWPL) {
-                        HStack {
-                            Image(systemName: "cricket.ball.fill")
-                                .foregroundColor(.primary)
-                            Text("Women's Premier League")
-                        }
-                    }
-
                     Toggle(isOn: $enableWBBL) {
                         HStack {
                             Image(systemName: "cricket.ball.fill")
@@ -639,6 +651,22 @@ struct LeagueSettingsView: View {
                             Image(systemName: "cricket.ball.fill")
                                 .foregroundColor(.primary)
                             Text("Major League Cricket")
+                        }
+                    }
+
+                    Toggle(isOn: $enableTHM100) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("The Hundred Men's Competition")
+                        }
+                    }
+
+                    Toggle(isOn: $enableTHW100) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("The Hundred Women's Competition")
                         }
                     }
 
@@ -658,19 +686,51 @@ struct LeagueSettingsView: View {
                         }
                     }
 
-                    Toggle(isOn: $enableTHM100) {
+                    Toggle(isOn: $enableVB20) {
                         HStack {
                             Image(systemName: "cricket.ball.fill")
                                 .foregroundColor(.primary)
-                            Text("The Hundred Men's Competition")
+                            Text("Vitality Blast T20")
                         }
                     }
 
-                    Toggle(isOn: $enableTHW100) {
+                    Toggle(isOn: $enableABT10) {
                         HStack {
                             Image(systemName: "cricket.ball.fill")
                                 .foregroundColor(.primary)
-                            Text("The Hundred Women's Competition")
+                            Text("Abu Dhabi T10")
+                        }
+                    }
+
+                    Toggle(isOn: $enableGLCT20) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("Global T20 Canada")
+                        }
+                    }
+
+                    Toggle(isOn: $enableCS60) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("Canada Super60")
+                        }
+                    }
+
+                    Toggle(isOn: $enableMSS) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("Men's Super Smash")
+                        }
+                    }
+
+                    Toggle(isOn: $enableWSS) {
+                        HStack {
+                            Image(systemName: "cricket.ball.fill")
+                                .foregroundColor(.primary)
+                            Text("Women's Super Smash")
                         }
                     }
                 }
