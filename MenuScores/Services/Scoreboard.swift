@@ -642,7 +642,7 @@ enum Scoreboard {
         static let mat20: () -> URL = {
             URL(
                 string:
-                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=20956"
+                "https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&league=20957"
             )!
         }
 
