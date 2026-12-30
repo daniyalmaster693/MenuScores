@@ -1574,6 +1574,61 @@ struct Info: View {
                             }
                         }
                     }
+
+                    VStack(alignment: .center) {
+                        if cricketGame.fullStatus.type.state == "pre", !cricketGame.description.isEmpty {
+                            let headline = cricketGame.description
+
+                            GeometryReader { geo in
+                                HStack(alignment: .center, spacing: 10) {
+                                    Capsule()
+                                        .fill(.white)
+                                        .frame(width: 3, height: 16)
+
+                                    ZStack {
+                                        let font = NSFont.systemFont(ofSize: 14, weight: .medium)
+                                        let textWidth = (headline as NSString).size(withAttributes: [.font: font]).width
+
+                                        if textWidth < geo.size.width {
+                                            Text(headline)
+                                                .font(.system(size: 14, weight: .medium))
+                                                .fixedSize()
+                                        } else {
+                                            MarqueeText($headlineText,
+                                                        font: .system(size: 14, weight: .medium),
+                                                        nsFont: .body,
+                                                        textColor: .white,
+                                                        frameWidth: geo.size.width - 23)
+                                                .onAppear {
+                                                    headlineText = headline
+                                                }
+                                                .onChange(of: headline) { newText in
+                                                    headlineText = newText
+                                                }
+                                        }
+                                    }
+                                }
+                                .frame(minWidth: geo.size.width, alignment: .center)
+                                .padding(.horizontal, 5)
+                                .frame(height: 22)
+                            }
+                            .frame(height: 22)
+                            .padding(.top, 10)
+                        }
+
+                        if cricketGame.fullStatus.type.state == "pre" {
+                            HStack(spacing: 6) {
+                                Image(systemName: "location.fill")
+                                    .font(.system(size: 12))
+                                    .foregroundColor(.gray)
+
+                                Text("\(cricketGame.location)")
+                                    .font(.system(size: 14, weight: .medium))
+                                    .fixedSize()
+                            }
+                            .padding(.top, 3)
+                        }
+                    }
                 }
             }
         }
