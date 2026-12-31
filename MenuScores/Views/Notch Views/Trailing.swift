@@ -187,7 +187,9 @@ struct CompactTrailing: View {
                         .font(.system(size: 14, weight: .semibold))
 
                     AsyncImage(
-                        url: URL(string: cricketGame.competitors[0].logo ?? "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-cricket.png&h=80&w=80&scale=crop&cquality=40")
+                        url: URL(string: (cricketGame.competitors[0].logo == nil || cricketGame.competitors[0].color.isEmpty)
+                            ? "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-cricket.png&h=80&w=80&scale=crop&cquality=40"
+                            : cricketGame.competitors[0].logo!)
                     ) { phase in
                         if let image = phase.image {
                             image

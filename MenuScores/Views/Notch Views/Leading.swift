@@ -219,7 +219,9 @@ struct CompactLeading: View {
 
                 HStack {
                     AsyncImage(
-                        url: URL(string: cricketGame.competitors[1].logo ?? "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-cricket.png&h=80&w=80&scale=crop&cquality=40")
+                        url: URL(string: (cricketGame.competitors[1].logo == nil || cricketGame.competitors[1].color.isEmpty)
+                            ? "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-cricket.png&h=80&w=80&scale=crop&cquality=40"
+                            : cricketGame.competitors[1].logo!)
                     ) { phase in
                         if let image = phase.image {
                             image

@@ -1482,7 +1482,10 @@ struct Info: View {
                         HStack(spacing: 4) {
                             VStack {
                                 HStack {
-                                    let logoURL = cricketGame.competitors[1].logo ?? "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-cricket.png&h=80&w=80&scale=crop&cquality=40"
+                                    let logoURL = (
+                                        cricketGame.competitors[1].logo == nil || cricketGame.competitors[1].color.isEmpty)
+                                        ? "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-cricket.png&h=80&w=80&scale=crop&cquality=40"
+                                        : cricketGame.competitors[1].logo!
 
                                     AsyncImage(url: URL(string: logoURL)) { phase in
                                         if let image = phase.image {
@@ -1539,7 +1542,9 @@ struct Info: View {
                         HStack(spacing: 4) {
                             VStack {
                                 HStack {
-                                    let logoURL = cricketGame.competitors[0].logo ?? "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-cricket.png&h=80&w=80&scale=crop&cquality=40"
+                                    let logoURL = (cricketGame.competitors[0].logo == nil || cricketGame.competitors[1].color.isEmpty)
+                                        ? "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-cricket.png&h=80&w=80&scale=crop&cquality=40"
+                                        : cricketGame.competitors[0].logo!
 
                                     AsyncImage(url: URL(string: logoURL)) { phase in
                                         if let image = phase.image {

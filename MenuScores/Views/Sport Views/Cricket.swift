@@ -129,8 +129,9 @@ struct CricketMenu: View {
                         } icon: {
                             AsyncImage(
                                 url: URL(
-                                    string: cricketGame.competitors[1].logo ??
-                                        "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-cricket.png&h=80&w=80&scale=crop&cquality=40"
+                                    string: (cricketGame.competitors[1].logo == nil || cricketGame.competitors[1].color.isEmpty)
+                                        ? "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-cricket.png&h=80&w=80&scale=crop&cquality=40"
+                                        : cricketGame.competitors[1].logo!
                                 )
                             ) { image in
                                 image.resizable().scaledToFit()
