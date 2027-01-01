@@ -33,7 +33,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                     TourPage(imageName: "tour-detailed", title: "Sleek and Minimal Display", description: "Stay effortlessly updated from the Menubar or Notch."),
                     TourPage(imageName: "tour-views", title: "Know the Matchup", description: "View relevant details before games to stay up to date."),
                     TourPage(imageName: "tour-favorites", title: "Track your Favorite Teams", description: "Choose your favorite teams and we'll handle the pinning for you."),
-                    TourPage(imageName: "tour-leagues", title: "48+ Leagues to Choose From", description: "Track over 48 different leagues across 12 different sports."),
+                    TourPage(imageName: "tour-leagues", title: "90+ Leagues to Choose From", description: "Track over 90 different leagues across 12 different sports."),
 
                 ],
                 width: 660,
