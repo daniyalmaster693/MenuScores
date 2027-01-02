@@ -99,9 +99,11 @@ xattr -dr com.apple.quarantine /Applications/MenuScores.app
 - [x] ~F1 Support for different competition types (qualifying, sprint races, etc)~
 - [x] ~Dynamic Island Integration~
 - [x] ~Cricket Integration~
-- [ ] The return of multi day schedules and scores
-- [ ] Updated Menubar Views and custom Menubar Score Component
+- [ ] Updated Menubar Pinned Game Views
+- [ ] Updated Menubar Controller
+- [ ] Return of multi day schedules and scores
 - [ ] Support for Pinning Multiple Games
+- [ ] App Widgets
 
 ...and more to come...
 
